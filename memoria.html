@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-
-  <!-- CABECERA PRINCIPAL -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -85,9 +86,7 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <!-- CABECERA MEMORIAL -->
     <section class="memorial-hero">
       <p class="memorial-hero__kicker">
         <span aria-hidden="true">♥</span>
@@ -101,20 +100,18 @@
       </p>
     </section>
 
-    <!-- TARJETA RETRATO CONMEMORATIVO -->
     <section class="memorial-feature">
       <h2 class="sr-only">Retrato y mensaje eterno de Bruno</h2>
 
       <div class="memorial-card">
-        <figure class="memorial-card__media">
-          <img
-            src="img/bruno-fallback.jpg"
-            alt="Bruno descansando con mirada serena y cariñosa en el salón de casa"
-            class="memorial-card__img"
-            width="960"
-            height="540"
-          >
-          <figcaption class="memorial-card__badges">
+        <div class="memorial-card__media">
+          
+          <video class="hero__media" width="100%" autoplay muted loop>
+            <source src="img/video_hero.mp4" type="video/mp4">
+            <source src="img/video_hero.webm" type="video/webm">
+          </video>
+
+          <div class="memorial-card__badges">
             <span class="memorial-card__badge memorial-card__badge--light">
               <span aria-hidden="true">📅</span>
               <span>
@@ -124,10 +121,10 @@
 
             <span class="memorial-card__badge memorial-card__badge--orange">
               <span aria-hidden="true">✔</span>
-              <span>DURACIÓN: 16 AÑOS DE ALEGRÍA PLENA</span>
+              <span>DURACIÓN: 16 AÑOS DE AMOR</span>
             </span>
-          </figcaption>
-        </figure>
+          </div>
+        </div>
 
         <div class="memorial-card__body">
           <div class="memorial-card__quote-icon" aria-hidden="true">”</div>
@@ -138,12 +135,11 @@
             </p>
           </blockquote>
 
-          <p class="memorial-card__author">Bruno • Siempre nuestro duardián</p>
+          <p class="memorial-card__author">Bruno • Para toda la vida</p>
         </div>
       </div>
     </section>
 
-    <!-- ESTADÍSTICAS DEL RECUERDO -->
     <section class="memorial-stats">
       <h2 class="sr-only">Huella vital de Bruno</h2>
 
@@ -185,7 +181,6 @@
       </div>
     </section>
 
-    <!-- DEDICATORIAS DE LA FAMILIA -->
     <section id="dedicatorias" class="dedications">
       <div class="dedications__inner">
         <header class="dedications__header">
@@ -200,7 +195,6 @@
         </header>
 
         <div class="dedications__grid">
-          <!-- Dedicatoria 01 -->
           <article class="dedication-card">
             <div>
               <span class="dedication-card__icon dedication-card__icon--warm" aria-hidden="true">🐾</span>
@@ -225,7 +219,6 @@
             </footer>
           </article>
 
-          <!-- Dedicatoria 02 -->
           <article class="dedication-card">
             <div>
               <span class="dedication-card__icon dedication-card__icon--blue" aria-hidden="true">☼</span>
@@ -250,7 +243,6 @@
             </footer>
           </article>
 
-          <!-- Dedicatoria 03 -->
           <article class="dedication-card">
             <div>
               <span class="dedication-card__icon dedication-card__icon--cyan" aria-hidden="true">☾</span>
@@ -278,7 +270,6 @@
       </div>
     </section>
 
-    <!-- EL PUENTE DEL ARCOÍRIS -->
     <section class="rainbow-bridge">
       <div class="rainbow-bridge__box">
         <div class="rainbow-bridge__icon" aria-hidden="true">✾</div>
@@ -310,7 +301,6 @@
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -339,7 +329,6 @@
     </div>
   </footer>
 
-  <!-- NOTIFICACIÓN INTERACTIVA -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Vela encendida en memoria de Bruno</span>

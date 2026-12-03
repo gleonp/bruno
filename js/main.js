@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '🕯 Has encendido una vela eterna en memoria de Bruno'
   );
 
-  // Filtrar elementos por categoría
+  // Filtrar historias por categoría
   const filterButtons = document.querySelectorAll('.filter-bar__btn[data-filter]');
   const filterableItems = document.querySelectorAll('[data-category]');
 
@@ -115,13 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const category = btn.dataset.filter;
-        const activeClass = btn.dataset.activeClass || 'filter-bar__btn--active-orange';
+        const activeClass = btn.dataset.activeClass || 'filter-bar__btn--active-brown';
 
         filterButtons.forEach((otherBtn) => {
-          otherBtn.classList.remove(
-            'filter-bar__btn--active-brown',
-            'filter-bar__btn--active-orange'
-          );
+          otherBtn.classList.remove('filter-bar__btn--active-brown');
         });
 
         btn.classList.add(activeClass);
@@ -197,4 +194,82 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(active ? '♥ Gracias por honrar esta dedicatoria' : 'Reacción retirada');
     });
   });
+
+  // Abrir y cerrar lightbox en la galería
+  const lightboxEl = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxText = document.getElementById('lightbox-text');
+  const btnLightboxClose = document.getElementById('btn-lightbox-close');
+  const btnLightboxPrev = document.getElementById('btn-lightbox-prev');
+  const btnLightboxNext = document.getElementById('btn-lightbox-next');
+  const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+
+  if (lightboxEl && lightboxImg && galleryCards.length) {
+    let currentIndex = 0;
+
+    function showLightboxImage(index) {
+      currentIndex = (index + galleryCards.length) % galleryCards.length;
+      const card = galleryCards[currentIndex];
+      const img = card.querySelector('.gallery-card__img');
+      const title = card.querySelector('.gallery-card__title');
+      const text = card.querySelector('.gallery-card__text');
+
+      if (!img) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      if (lightboxTitle && title) lightboxTitle.textContent = title.textContent;
+      if (lightboxText && text) lightboxText.textContent = text.textContent.trim();
+    }
+
+    function openLightbox(index) {
+      showLightboxImage(index);
+      lightboxEl.classList.add('lightbox--open');
+      lightboxEl.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('has-lightbox-open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('lightbox--open');
+      lightboxEl.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('has-lightbox-open');
+    }
+
+    galleryCards.forEach((card, index) => {
+      const media = card.querySelector('.gallery-card__media');
+      if (!media) return;
+
+      media.addEventListener('click', () => {
+        openLightbox(index);
+      });
+    });
+
+    if (btnLightboxClose) {
+      btnLightboxClose.addEventListener('click', closeLightbox);
+    }
+
+    if (lightboxBackdrop) {
+      lightboxBackdrop.addEventListener('click', closeLightbox);
+    }
+
+    if (btnLightboxPrev) {
+      btnLightboxPrev.addEventListener('click', () => {
+        showLightboxImage(currentIndex - 1);
+      });
+    }
+
+    if (btnLightboxNext) {
+      btnLightboxNext.addEventListener('click', () => {
+        showLightboxImage(currentIndex + 1);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightboxEl.classList.contains('lightbox--open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showLightboxImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showLightboxImage(currentIndex + 1);
+    });
+  }
 });

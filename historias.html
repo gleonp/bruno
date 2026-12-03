@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-
-  <!-- CABECERA PRINCIPAL -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -85,9 +86,7 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <!-- CABECERA DE PÁGINA -->
     <section class="page-hero">
       <span class="badge badge--warm">
         <span class="badge__icon" aria-hidden="true">
@@ -128,7 +127,7 @@
               <path d="M12 10.5c-3.2 0-5.5 2.5-5.5 5.2 0 1.8 1.4 3.3 3.2 3.3 1 0 1.6-.4 2.3-.4s1.3.4 2.3.4c1.8 0 3.2-1.5 3.2-3.3 0-2.7-2.3-5.2-5.5-5.2z"></path>
             </svg>
           </span>
-          <span>4 grandes capítulos</span>
+          <span>5 grandes capítulos</span>
         </li>
         <li class="story-stats__item">
           <span class="story-stats__icon story-stats__icon--cyan" aria-hidden="true">♡</span>
@@ -164,10 +163,10 @@
         <button
           type="button"
           class="filter-bar__btn"
-          data-filter="travesuras"
+          data-filter="celebraciones"
           data-active-class="filter-bar__btn--active-brown"
         >
-          Travesuras
+          Celebraciones
         </button>
         <button
           type="button"
@@ -180,19 +179,17 @@
       </div>
     </section>
 
-    <!-- LÍNEA DE TIEMPO DE HISTORIAS -->
     <section class="timeline">
       <h2 class="sr-only">Línea de tiempo de recuerdos de Bruno</h2>
 
       <ol class="timeline__list">
-        <!-- HITO 01 -->
         <li class="timeline__item" data-category="llegada">
           <span class="timeline__node timeline__node--orange" aria-hidden="true"></span>
 
           <figure class="timeline__media">
             <div class="timeline__img-wrap">
               <img
-                src="img/bruno-fallback.jpg"
+                src="img/bruno_historia_01.webp"
                 alt="Bruno cachorro en su primer día al llegar a casa"
                 class="timeline__img"
                 width="600"
@@ -239,7 +236,6 @@
           </article>
         </li>
 
-        <!-- HITO 02 -->
         <li class="timeline__item" data-category="aventuras">
           <span class="timeline__node timeline__node--blue" aria-hidden="true"></span>
 
@@ -278,7 +274,7 @@
           <figure class="timeline__media">
             <div class="timeline__img-wrap">
               <img
-                src="img/bruno-fallback.jpg"
+                src="img/bruno_historia_02.webp"
                 alt="Bruno corriendo libre en el Parque de la Sierra"
                 class="timeline__img"
                 width="600"
@@ -293,14 +289,13 @@
           </figure>
         </li>
 
-        <!-- HITO 03 -->
-        <li class="timeline__item" data-category="travesuras">
+        <li class="timeline__item" data-category="celebraciones">
           <span class="timeline__node timeline__node--brown" aria-hidden="true"></span>
 
           <figure class="timeline__media">
             <div class="timeline__img-wrap">
               <img
-                src="img/bruno-fallback.jpg"
+                src="img/bruno_historia_03.webp"
                 alt="Bruno escondido debajo de la mesa tras robar pan"
                 class="timeline__img"
                 width="600"
@@ -308,21 +303,17 @@
                 loading="lazy"
               >
             </div>
-            <figcaption class="timeline__badge timeline__badge--bottom-right">
-              <span aria-hidden="true">★</span>
-              <span>¡Misión cumplida!</span>
-            </figcaption>
           </figure>
 
           <article class="timeline__content">
-            <span class="badge badge--warm">AÑO 4 - LA TRAVESURA</span>
-            <h3 class="timeline__title">Aquella travesura inolvidable</h3>
+            <span class="badge badge--warm">CUMPLEAÑOS</span>
+            <h3 class="timeline__title">Un día inolvidable</h3>
 
             <div class="timeline__quote-box">
               <span class="timeline__quote-decor" aria-hidden="true">☺</span>
               <blockquote class="timeline__quote">
                 <p>
-                  «Me gustaba, sin ninguna razón, desorganizar las camas. Simplemente me subia en ellas para rascar las cobijas, tumbar los cojines y hacer enojar a mis papás. Aprovechaba cualquier momento. Si salían 15 minutos, al regresar, lo más probable es que tuvieran que hacer la cama de nuevo mientras yo ya estaba en la mía.»
+                  «Cuando cumpli 14 años mis papás me hicieron una fiestita en casa. Compraron gorritos para mi y mis hermanos, también compraron globos, cerpentinas y nos tomamos muchas fotos. Me sentí muy feliz y especial por eso.»
                 </p>
               </blockquote>
             </div>
@@ -330,7 +321,7 @@
             <footer class="timeline__meta">
               <span class="timeline__meta-text">
                 <span class="timeline__dot timeline__dot--brown" aria-hidden="true"></span>
-                <span>El misterio de la cama destenida</span>
+                <span>Día de fiesta</span>
               </span>
 
               <button
@@ -347,7 +338,6 @@
           </article>
         </li>
 
-        <!-- HITO 04 -->
         <li class="timeline__item" data-category="serenidad">
           <span class="timeline__node timeline__node--teal" aria-hidden="true"></span>
 
@@ -386,7 +376,7 @@
           <figure class="timeline__media">
             <div class="timeline__img-wrap">
               <img
-                src="img/bruno-fallback.jpg"
+                src="img/bruno_historia_04.webp"
                 alt="Bruno descansando plácidamente sobre la alfombra en una tarde soleada"
                 class="timeline__img"
                 width="600"
@@ -400,10 +390,62 @@
             </figcaption>
           </figure>
         </li>
+
+        <li class="timeline__item" data-category="serenidad">
+          <span class="timeline__node timeline__node--brown" aria-hidden="true"></span>
+
+          <figure class="timeline__media">
+            <div class="timeline__img-wrap">
+              <img
+                src="img/bruno_historia_05.webp"
+                alt="Bruno escondido debajo de la mesa tras robar pan"
+                class="timeline__img"
+                width="600"
+                height="375"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="timeline__badge timeline__badge--bottom-right">
+              <span aria-hidden="true">★</span>
+              <span>¡Misión cumplida!</span>
+            </figcaption>
+          </figure>
+
+          <article class="timeline__content">
+            <span class="badge badge--warm">AÑO 15 - ÚLTIMO DÍA</span>
+            <h3 class="timeline__title">Aquella travesura inolvidable</h3>
+
+            <div class="timeline__quote-box">
+              <span class="timeline__quote-decor" aria-hidden="true">☺</span>
+              <blockquote class="timeline__quote">
+                <p>
+                  «Un día estaba muy cansado y enfermo. Me costaba hacer casi todo lo que me gustaba. Mi familia se dio cuenta y se preocupó mucho por mí. Hicieron todo lo posible para hacerme sentir mejor y me cuidaron con mucho amor. Esa noche me quedé dormido en medio de ellos, sintiéndome seguro y rodeado de amor. Fue un momento muy especial y siempre lo recordaré como una muestra de todo el amor que nos tenemos.»
+                </p>
+              </blockquote>
+            </div>
+
+            <footer class="timeline__meta">
+              <span class="timeline__meta-text">
+                <span class="timeline__dot timeline__dot--brown" aria-hidden="true"></span>
+                <span>Estaré para siempre en sus corazones</span>
+              </span>
+
+              <button
+                type="button"
+                class="timeline__paw-btn timeline__paw-btn--warm"
+                data-counter-key="bruno_hito_3"
+                data-initial="124"
+                aria-label="Dejar una huellita en Aquella travesura inolvidable"
+              >
+                <span aria-hidden="true">🐾</span>
+                <span><strong class="js-paw-count">124</strong> huellitas</span>
+              </button>
+            </footer>
+          </article>
+        </li>
       </ol>
     </section>
 
-    <!-- BANNER FINAL DE HISTORIAS -->
     <section class="story-cta">
       <div class="story-cta__box">
         <div class="story-cta__icon" aria-hidden="true">♡</div>
@@ -443,7 +485,6 @@
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -472,7 +513,6 @@
     </div>
   </footer>
 
-  <!-- NOTIFICACIÓN INTERACTIVA -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Huellita añadida al recuerdo</span>

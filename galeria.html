@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Galería de fotografías y recuerdos en imágenes de Bruno: momentos, siestas al sol, paseos y miradas inolvidables.">
-  <title>Bruno — Galería | Mis Fotografías y Recuerdos en Imágenes</title>
+  <title>Bruno — Galería | Mis recuerdos en imágenes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-
-  <!-- CABECERA PRINCIPAL -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -85,28 +86,26 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <!-- CABECERA DE GALERÍA -->
     <section class="gallery-hero">
       <div class="gallery-hero__header">
         <div class="gallery-hero__intro">
           <span class="badge badge--warm">
-            <span class="badge__icon" aria-hidden="true">✦</span>
+            <span class="badge__icon" aria-hidden="true">🐾</span>
             <span>REGISTRO FOTOGRÁFICO</span>
           </span>
 
-          <h1 class="gallery-hero__title">Mis fotografías y recuerdos en imágenes</h1>
+          <h1 class="gallery-hero__title">Mis recuerdos en imágenes</h1>
 
           <p class="gallery-hero__subtitle">
-            Recopilación de mis días felices a tu lado. Momentos, siestas al sol y miradas donde dejé mi corazón intacto.
+            Recopilación de varias fotos tomadas por padres humanos.
           </p>
         </div>
 
         <aside class="gallery-hero__counter" aria-label="Resumen de la colección">
           <div class="gallery-hero__counter-info">
             <span class="gallery-hero__counter-label">COLECCIÓN</span>
-            <strong class="gallery-hero__counter-value">8 recuerdos</strong>
+            <strong class="gallery-hero__counter-value">23 recuerdos</strong>
             <span class="gallery-hero__counter-sub">visuales inolvidables</span>
           </div>
           <div class="gallery-hero__counter-icon" aria-hidden="true">
@@ -118,264 +117,567 @@
           </div>
         </aside>
       </div>
-
-      <div class="filter-bar">
-        <button
-          type="button"
-          class="filter-bar__btn filter-bar__btn--active-orange"
-          data-filter="all"
-          data-active-class="filter-bar__btn--active-orange"
-        >
-          <span aria-hidden="true">⊞</span>
-          <span>Todos los momentos</span>
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="aventuras"
-          data-active-class="filter-bar__btn--active-orange"
-        >
-          <span aria-hidden="true">☼</span>
-          <span>Aventuras &amp; Sol</span>
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="siestas"
-          data-active-class="filter-bar__btn--active-orange"
-        >
-          <span aria-hidden="true">⌂</span>
-          <span>Siestas &amp; Hogar</span>
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="miradas"
-          data-active-class="filter-bar__btn--active-orange"
-        >
-          <span aria-hidden="true">♡</span>
-          <span>Miradas</span>
-        </button>
-      </div>
     </section>
 
-    <!-- CUADRÍCULA DE FOTOGRAFÍAS -->
     <section class="gallery-section">
       <h2 class="sr-only">Álbum de fotografías de Bruno</h2>
 
       <div class="gallery-grid">
-        <!-- Foto 01 -->
-        <article class="gallery-card" data-category="aventuras">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno corriendo alegre entre tréboles y flores amarillas en primavera"
+              src="img/bruno_1.webp"
+              alt="Bruno mirando de frente con una boina negra ladeada y pañoleta oscura"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="2048"
+              height="2048"
+              style="object-position: center 25%;"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Con mi boina de galán</h3>
+            <p class="gallery-card__text">
+              Listo para robarme todas las miradas en casa con mi boina negra de lado y mi pañoleta favorita. Nadie podía negarme un mimo cuando posaba así.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_2.webp"
+              alt="Primer plano de perfil de Bruno con pañoleta roja mirando hacia arriba"
+              class="gallery-card__img"
+              width="2048"
+              height="2048"
+              style="object-position: center 25%;"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">El brillo de mis ojos</h3>
+            <p class="gallery-card__text">
+              Con mi pañoleta roja bien puesta y la vista atenta hacia ti, esperando una caricia en la frente o la señal mágica de que era hora de salir.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_3.webp"
+              alt="Bruno posando adorable con gorra militar camuflada y pañoleta negra"
+              class="gallery-card__img"
+              width="2400"
+              height="1792"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Modo explorador activado</h3>
+            <p class="gallery-card__text">
+              Siempre me dejaba poner gorras y sombreros si eso les sacaba una sonrisa. Con esta de camuflaje me sentía listo para cualquier aventura.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_4.webp"
+              alt="Bruno recostado sobre la alfombra de la sala con pañoleta negra y collar de cadena"
+              class="gallery-card__img"
+              width="1686"
+              height="2528"
+              style="object-position: center 15%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
               <span aria-hidden="true">🐾</span>
-              <span>Zoomies</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">14 / MAY / 2018</span>
-              <span class="gallery-card__location">Parque del Este</span>
-            </div>
-            <h3 class="gallery-card__title">Mi primer paseo primaveral</h3>
+            <h3 class="gallery-card__title">Guardián de la sala</h3>
             <p class="gallery-card__text">
-              Descubriendo por primera vez los tréboles altos, el viento fresco y persiguiendo mariposas amarillas sin cansarme nunca.
+              Acomodado en la alfombra con mis patitas cruzadas y mi collar rockero. Desde ahí vigilaba toda la casa mientras esperaba que regresaran.
             </p>
           </div>
         </article>
 
-        <!-- Foto 02 -->
-        <article class="gallery-card" data-category="siestas">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno durmiendo en la sala de estar bajo un rayo de sol"
+              src="img/bruno_5.webp"
+              alt="Bruno acostado sobre el piso de madera con cuello tejido marrón y botón rojo"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="2048"
+              height="2050"
+              style="object-position: center 35%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">☼</span>
-              <span>Siesta dorada</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">03 / AGO / 2019</span>
-              <span class="gallery-card__location">Sala de estar</span>
-            </div>
-            <h3 class="gallery-card__title">Durmiendo bajo mi rayo de sol favorito</h3>
+            <h3 class="gallery-card__title">Tarde tranquila en el piso</h3>
             <p class="gallery-card__text">
-              Ese cuadro de luz que entraba por la ventana a las cuatro de la tarde era mi rincón sagrado en toda la casa.
+              Estirado sobre la madera tibia con mi bufanda tejida. Me encantaba quedarme cerquita de sus pies solo para acompañarlos en silencio.
             </p>
           </div>
         </article>
 
-        <!-- Foto 03 -->
-        <article class="gallery-card" data-category="aventuras">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno sosteniendo su pelota naranja en el jardín esperando jugar"
+              src="img/bruno_6.webp"
+              alt="Bruno con un divertido tocado dorado y azul con trenzas bajo la luz del sol"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="2048"
+              height="2048"
+              style="object-position: center 15%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">⚾</span>
-              <span>¡Lánzala ya!</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">21 / NOV / 2020</span>
-              <span class="gallery-card__location">El jardín</span>
-            </div>
-            <h3 class="gallery-card__title">Esperando mi juguete preferido</h3>
+            <h3 class="gallery-card__title">Tarde de disfraces en casa</h3>
             <p class="gallery-card__text">
-              Orejas en guardia y cola batiendo el suelo con compás impaciente. Nadie podía engañarme cuando la escondías en tu espalda.
+              Aunque me pusieran un tocado dorado con trenzas, yo posaba con toda la paciencia del mundo. Todo valía la pena con tal de reír juntos.
             </p>
           </div>
         </article>
 
-        <!-- Foto 04 -->
-        <article class="gallery-card" data-category="miradas">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno con bufanda azul en una mañana de invierno con nieve"
+              src="img/bruno_8.webp"
+              alt="Retrato cercano desde arriba de Bruno mirando hacia la cámara con ojos tiernos"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="1920"
+              height="2212"
+              style="object-position: center 40%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">❄</span>
-              <span>Invierno suave</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">12 / ENE / 2021</span>
-              <span class="gallery-card__location">Paseo matutino</span>
-            </div>
-            <h3 class="gallery-card__title">Mi hocico frío en invierno</h3>
+            <h3 class="gallery-card__title">Pidiendo un mimo más</h3>
             <p class="gallery-card__text">
-              Siempre listo para apoyarlo en tu rodilla pidiendo un abrazo cálido apenas volvíamos de la caminata con escarcha.
+              Apoyando mi hocico bien cerquita y mirando hacia arriba con ojos dulces. Era mi truco infalible para conseguir abrazos y palabras bonitas.
             </p>
           </div>
         </article>
 
-        <!-- Foto 05 -->
-        <article class="gallery-card" data-category="siestas">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno celebrando su cumpleaños con pañuelo festivo y galleta especial"
+              src="img/bruno_9.webp"
+              alt="Retrato cercano desde arriba de Bruno mirando hacia la cámara con ojos tiernos"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="1920"
+              height="2212"
+              style="object-position: center 40%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">★</span>
-              <span>Cumpleaños feliz</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">18 / JUN / 2021</span>
-              <span class="gallery-card__location">Cocina familiar</span>
-            </div>
-            <h3 class="gallery-card__title">Celebrando con mi galleta especial</h3>
+            <h3 class="gallery-card__title">Pidiendo un mimo más</h3>
             <p class="gallery-card__text">
-              Doble porción de mantequilla de maní y todos cantando a mi alrededor. Mi sonrisa de oreja a oreja lo decía absolutamente todo.
+              Apoyando mi hocico bien cerquita y mirando hacia arriba con ojos dulces. Era mi truco infalible para conseguir abrazos y palabras bonitas.
             </p>
           </div>
         </article>
 
-        <!-- Foto 06 -->
-        <article class="gallery-card" data-category="aventuras">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno corriendo al atardecer entre amapolas y flores silvestres"
+              src="img/bruno_11.webp"
+              alt="Bruno de pie sobre el piso de madera cerca de la cocina con su cuello tejido marrón"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="1792"
+              height="2334"
+              style="object-position: center 25%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">♣</span>
-              <span>Libertad pura</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">09 / OCT / 2022</span>
-              <span class="gallery-card__location">Praderas altas</span>
-            </div>
-            <h3 class="gallery-card__title">Mi descanso entre las flores silvestres</h3>
+            <h3 class="gallery-card__title">Rondando cerca de la cocina</h3>
             <p class="gallery-card__text">
-              Corriendo sin prisa mientras el cielo se teñía de naranja. Me detuve a oler las amapolas y volteé a verlos sonreír.
+              Abrigadito con mi cuello tejido y dando vueltas por la cocina, siempre atento por si caía algún bocadito delicioso mientras cocinaban.
             </p>
           </div>
         </article>
 
-        <!-- Foto 07 -->
-        <article class="gallery-card" data-category="aventuras">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Bruno asomando la cabeza por la ventanilla del coche en la ruta costera"
+              src="img/bruno_12.webp"
+              alt="Bruno recostado en la alfombra oscura de la sala con pañoleta negra y dije metálico"
               class="gallery-card__img"
-              width="600"
-              height="450"
+              width="2048"
+              height="2094"
+              style="object-position: center 20%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
-              <span aria-hidden="true">✦</span>
-              <span>Viajes en ruta</span>
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
             </figcaption>
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">27 / FEB / 2023</span>
-              <span class="gallery-card__location">Ruta costera</span>
-            </div>
-            <h3 class="gallery-card__title">Viento en la cara y orejas al aire</h3>
+            <h3 class="gallery-card__title">Estrella de rock en la alfombra</h3>
             <p class="gallery-card__text">
-              La ventanilla entreabierta, el olor a mar y la música en la radio. Sentir la brisa era mi pasatiempo más divertido.
+              Descansando en mi rincón favorito de la sala con mi dije plateado y pañoleta negra. Cómodo, relajado y siempre presumiendo estilo propio.
             </p>
           </div>
         </article>
 
-        <!-- Foto 08 (Destacada 2 columnas) -->
-        <article class="gallery-card gallery-card--featured" data-category="miradas">
+        <article class="gallery-card">
           <figure class="gallery-card__media">
             <img
-              src="img/bruno-fallback.jpg"
-              alt="Retrato cercano y sereno de la mirada llena de amor de Bruno"
+              src="img/bruno_13.webp"
+              alt="Bruno echado en la sala con las patas delanteras estiradas y su collar de cadena"
               class="gallery-card__img"
-              width="800"
-              height="600"
+              width="1686"
+              height="2528"
+              style="object-position: center 15%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Calma en la sala soleada</h3>
+            <p class="gallery-card__text">
+              Disfrutando de la luz suave que entraba por la ventana. Me bastaba saber que estaban cerca para quedarme así de tranquilo durante horas.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_14.webp"
+              alt="Bruno sentado junto al escritorio frente a una pared azul con su bufanda tejida de botones rojos"
+              class="gallery-card__img"
+              width="1536"
+              height="2730"
+              style="object-position: center 16%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Mi puesto junto al escritorio</h3>
+            <p class="gallery-card__text">
+              Con el pelito despeinado y mi bufanda de dos botones rojos, haciéndote compañía al lado del escritorio mientras trabajabas.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_15.webp"
+              alt="Primer plano íntimo del rostro y la nariz pecosa de Bruno mirando directo a la cámara"
+              class="gallery-card__img"
+              width="1844"
+              height="2304"
+              style="object-position: center 40%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Nariz pecosa y mirada pura</h3>
+            <p class="gallery-card__text">
+              Cada peca en mi nariz y cada destello en mis ojos guardan recuerdos de cariño inmenso. Así te miraba cuando no hacía falta decir nada más.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_17.webp"
+              alt="Bruno durmiendo en su cama acolchada con suéter tejido junto a una gatita carey"
+              class="gallery-card__img"
+              width="2048"
+              height="2048"
+              style="object-position: center 35%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Compartiendo cama y abrigo</h3>
+            <p class="gallery-card__text">
+              Mis siestas más dulces eran en mi camita acolchada, abrigado con mi suéter y compartiendo calor con mi compañera gatuna. Puro hogar y paz.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_3.webp"
+              alt="Bruno sonriendo feliz con la lengua afuera sobre el césped verde del parque y una pañoleta verde"
+              class="gallery-card__img"
+              width="652"
+              height="1204"
+              style="object-position: center 20%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Corriendo libre en el parque</h3>
+            <p class="gallery-card__text">
+              Con mi pañoleta verde, la cola bien arriba y la lengua afuera de tanta felicidad. Nada superaba el olor del pasto fresco y jugar sin parar.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_18.webp"
+              alt="Bruno sentado bajo el cielo azul sobre el césped verde con arnés de Spider-Man y moño rojo"
+              class="gallery-card__img"
+              width="1664"
+              height="2574"
+              style="object-position: center 14%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Superhéroe bajo el cielo azul</h3>
+            <p class="gallery-card__text">
+              Con mi traje de Spider-Man, moñito rojo y el sol brillando sobre el pasto verde. Pocas cosas me hacían tan feliz como sentir el aire libre.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_19.webp"
+              alt="Bruno sentado en casa con gafas de sol oscuras y una pañoleta amarilla playera"
+              class="gallery-card__img"
+              width="1692"
+              height="2528"
+              style="object-position: center 18%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Modo verano con mis gafas</h3>
+            <p class="gallery-card__text">
+              Con mis gafas oscuras y mi pañoleta amarilla de playa, listo para el sol aunque estuviéramos en la sala. Nunca perdía el estilo.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_20.webp"
+              alt="Bruno celebrando su cumpleaños con gorrito de fiesta, globos de colores y sacando la puntita de la lengua"
+              class="gallery-card__img"
+              width="1536"
+              height="2730"
+              style="object-position: center 22%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">¡Feliz cumpleaños para mí!</h3>
+            <p class="gallery-card__text">
+              Con mi gorrito de fiesta, globos de colores y la puntita de la lengua afuera. Cada cumpleaños a su lado era pura alegría y cariño.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_21.webp"
+              alt="Bruno posando con una diadema de unicornio con pompones y una pañoleta roja estampada"
+              class="gallery-card__img"
+              width="1856"
+              height="2282"
+              style="object-position: center 10%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Unicornio por un día</h3>
+            <p class="gallery-card__text">
+              Hasta de unicornio con pompones de colores me dejaba vestir si eso alegraba la tarde. Todo por seguirles el juego y verlos sonreír.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_22.webp"
+              alt="Bruno con un gran sombrero artesanal de borde oscuro y pañoleta azul en la sala"
+              class="gallery-card__img"
+              width="1792"
+              height="2392"
+              style="object-position: center 16%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Mi gran sombrero aventurero</h3>
+            <p class="gallery-card__text">
+              Con este enorme sombrero y mi pañoleta azul parecía todo un viajero incansable. La colita moviéndose detrás delataba lo contento que estaba.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_23.webp"
+              alt="Bruno durmiendo profundamente sobre su cobija de huellitas bajo un rayo de sol junto a la pared azul"
+              class="gallery-card__img"
+              width="3048"
+              height="1408"
+              style="object-position: 60% center;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Siesta dorada bajo el sol</h3>
+            <p class="gallery-card__text">
+              Acurrucado en mi cobija de huellitas mientras un rayo tibio de sol de la tarde me envolvía por completo. Así eran mis descansos más felices.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_24.webp"
+              alt="Bruno de perfil en el balcón con pañoleta azul junto a macetas de suculentas mirando el paisaje"
+              class="gallery-card__img"
+              width="1792"
+              height="2350"
+              style="object-position: center 45%;"
+              loading="lazy"
+            >
+            <figcaption class="gallery-card__badge">
+              <span aria-hidden="true">🐾</span>
+              <span>Brunito</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-card__body">
+            <h3 class="gallery-card__title">Mirando la tarde en el balcón</h3>
+            <p class="gallery-card__text">
+              Con mi pañoleta azul entre las suculentas del balcón, tomando el airecito fresco y observando todo lo que pasaba allá afuera.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card gallery-card--featured">
+          <figure class="gallery-card__media">
+            <img
+              src="img/bruno_3.webp"
+              alt="Primer plano muy cercano de los ojos color miel y el hocico de Bruno"
+              class="gallery-card__img"
+              width="2048"
+              height="2048"
+              style="object-position: center 35%;"
               loading="lazy"
             >
             <figcaption class="gallery-card__badge">
@@ -385,13 +687,9 @@
           </figure>
 
           <div class="gallery-card__body">
-            <div class="gallery-card__meta">
-              <span class="gallery-card__date">15 / NOV / 2023</span>
-              <span class="gallery-card__location">En brazos de mamá y papá</span>
-            </div>
             <h3 class="gallery-card__title">Paz eterna en mi mirada</h3>
             <p class="gallery-card__text">
-              Un retrato sereno y luminoso lleno de amor incondicional. En mis ojos no había despedida, solo agradecimiento por haberme dado la vida más bonita y consentida que un perro pudo soñar jamás.
+              Un retrato cercano y luminoso lleno de amor incondicional. En mis ojos color miel no había despedida, solo gratitud infinita por haberme dado la vida más bonita y consentida que un perro pudo soñar jamás.
             </p>
 
             <footer class="gallery-card__footer">
@@ -406,7 +704,7 @@
                 id="btn-featured-like"
                 aria-label="Marcar recuerdo como favorito"
               >
-                <span aria-hidden="true">♡</span>
+                <span aria-hidden="true">🐾</span>
               </button>
             </footer>
           </div>
@@ -414,7 +712,6 @@
       </div>
     </section>
 
-    <!-- BANNER HOMENAJE INTERACTIVO -->
     <section class="tribute-banner">
       <div class="tribute-banner__box">
         <div class="tribute-banner__content">
@@ -441,12 +738,11 @@
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
         <a href="index.html" class="footer__logo">
-          <span class="footer__logo-icon" aria-hidden="true">♡</span>
+          <span class="footer__logo-icon" aria-hidden="true">🐾</span>
           <span>Bruno</span>
         </a>
         <p class="footer__description">
@@ -470,7 +766,55 @@
     </div>
   </footer>
 
-  <!-- NOTIFICACIÓN INTERACTIVA -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+
+    <div class="lightbox__dialog">
+      <button
+        type="button"
+        class="lightbox__close"
+        id="btn-lightbox-close"
+        aria-label="Cerrar imagen ampliada"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+
+      <figure class="lightbox__figure">
+        <div class="lightbox__media">
+          <img
+            src="img/bruno_1.webp"
+            alt="Fotografía ampliada de Bruno"
+            class="lightbox__img"
+            id="lightbox-img"
+          >
+
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--prev"
+            id="btn-lightbox-prev"
+            aria-label="Imagen anterior"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--next"
+            id="btn-lightbox-next"
+            aria-label="Imagen siguiente"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <figcaption class="lightbox__caption">
+          <h3 class="lightbox__title" id="lightbox-title">Recuerdo de Bruno</h3>
+          <p class="lightbox__text" id="lightbox-text"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Recuerdo actualizado</span>

@@ -24,7 +24,7 @@ body {
   flex-direction: column;
   overflow-x: hidden;
 }
-body.has-menu-open {
+body.has-menu-open, body.has-lightbox-open {
   overflow: hidden;
 }
 
@@ -44,7 +44,7 @@ ol {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: color 0.25s ease;
 }
 a:focus-visible {
   outline: 2px solid #eb6b2f;
@@ -136,7 +136,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
   }
   .header__toggle:hover {
     transform: scale(1.06);
@@ -144,7 +144,7 @@ button:focus-visible {
   .header__toggle--active {
     background-color: #eb6b2f;
     color: #ffffff;
-    box-shadow: 0 8px 20px -4px rgba(235, 107, 47, 0.45);
+    box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   }
 }
 .header__toggle-paw {
@@ -187,7 +187,7 @@ button:focus-visible {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-1rem);
-    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
   }
   .header__nav--open {
     opacity: 1;
@@ -224,7 +224,7 @@ button:focus-visible {
   color: #5a5968;
   border-radius: 20rem;
   white-space: nowrap;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.25s ease;
 }
 @media (max-width: 768px) {
   .header__link {
@@ -233,7 +233,7 @@ button:focus-visible {
     font-size: 1.2rem;
     font-weight: 800;
     background-color: rgba(255, 255, 255, 0.78);
-    box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+    box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   }
 }
 .header__link:hover {
@@ -419,7 +419,7 @@ button:focus-visible {
   font-size: 0.875rem;
   font-weight: 700;
   border-radius: 20rem;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.25s ease;
   text-align: center;
   line-height: 1.2;
 }
@@ -432,7 +432,7 @@ button:focus-visible {
 .btn--primary {
   background-color: #eb6b2f;
   color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(235, 107, 47, 0.45);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .btn--primary:hover {
   background-color: #eb6b2f;
@@ -441,7 +441,7 @@ button:focus-visible {
 .btn--light {
   background-color: #ffffff;
   color: #151521;
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.07), 0 4px 12px -2px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
 }
 .btn--light:hover {
   background-color: #f9f8fc;
@@ -450,7 +450,7 @@ button:focus-visible {
 .btn--brown {
   background-color: #9a410e;
   color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(154, 65, 14, 0.35);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .btn--brown:hover {
   background-color: #9a410e;
@@ -464,12 +464,12 @@ button:focus-visible {
   background-color: #ffffff;
   color: #151521;
   border: 1px solid #e6e2f0;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .btn--white:hover {
   border-color: #e6e2f0;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .btn--sm {
   padding: 0.55rem 1.2rem;
@@ -508,7 +508,7 @@ button:focus-visible {
 .badge--white {
   background-color: rgba(255, 255, 255, 0.94);
   color: #151521;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   backdrop-filter: blur(8px);
 }
 
@@ -553,7 +553,7 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 20rem;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.25s ease;
 }
 .filter-bar__btn:hover {
   color: #151521;
@@ -568,14 +568,34 @@ button:focus-visible {
 .filter-bar__btn--active-brown:hover {
   color: #ffffff;
 }
-.filter-bar__btn--active-orange {
-  background-color: #eb6b2f;
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  background-color: #151521;
   color: #ffffff;
-  border-color: #eb6b2f;
-  box-shadow: 0 4px 12px rgba(235, 107, 47, 0.3);
+  border-radius: 20rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  transform: translateY(150%);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
 }
-.filter-bar__btn--active-orange:hover {
-  color: #ffffff;
+.toast--visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+.toast__icon {
+  color: #eb6b2f;
+  display: inline-flex;
 }
 
 .hero {
@@ -587,23 +607,20 @@ button:focus-visible {
   padding: 5rem 1.5rem 6.5rem;
   overflow: hidden;
 }
-@media (min-width: 960px) {
-  .hero {
-    min-height: 41rem;
-  }
-}
-.hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.hero__media::after {
+.hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(25, 18, 12, 0.18) 0%, rgba(25, 18, 12, 0.35) 55%, rgba(250, 249, 252, 0.85) 90%, #faf9fc 100%);
 }
-.hero__img {
+@media (min-width: 960px) {
+  .hero {
+    min-height: 50rem;
+  }
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
@@ -624,25 +641,6 @@ button:focus-visible {
   max-width: 54rem;
   text-align: center;
   margin-inline: auto;
-}
-.hero__kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 1.1rem;
-  background-color: rgba(255, 255, 255, 0.95);
-  color: #151521;
-  border-radius: 20rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  margin-bottom: 1.25rem;
-}
-.hero__kicker-icon {
-  color: #9a410e;
-  display: inline-flex;
 }
 .hero__title {
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
@@ -682,7 +680,7 @@ button:focus-visible {
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 600;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 .hero__counter:hover {
   background-color: rgba(45, 42, 38, 0.6);
@@ -721,8 +719,8 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
   padding: 2rem;
@@ -732,7 +730,7 @@ button:focus-visible {
 }
 .essence-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.07), 0 4px 12px -2px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
 }
 .essence-card::before {
   content: "";
@@ -855,7 +853,7 @@ button:focus-visible {
 }
 .highlight__box {
   background-color: #f3f1f8;
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   padding: 2.75rem 3rem;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -906,7 +904,7 @@ button:focus-visible {
   border-radius: 20rem;
   font-size: 0.76rem;
   color: #5a5968;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .highlight__pill strong {
   color: #151521;
@@ -924,8 +922,8 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   padding: 1.75rem 2.25rem;
   text-align: center;
   min-width: 14.5rem;
@@ -941,7 +939,7 @@ button:focus-visible {
   justify-content: center;
   margin-inline: auto;
   margin-bottom: 0.85rem;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .candle-card__icon.is-lit {
   box-shadow: 0 0 24px rgba(235, 107, 47, 0.55);
@@ -980,7 +978,7 @@ button:focus-visible {
 .quote-banner__box {
   position: relative;
   overflow: hidden;
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   padding: 3.75rem 2rem;
   text-align: center;
   background: linear-gradient(135deg, #eef4fc 0%, #f7f5fb 50%, #fdf1ea 100%);
@@ -1019,7 +1017,7 @@ button:focus-visible {
   justify-content: center;
   margin-inline: auto;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .quote-banner__quote {
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
@@ -1041,7 +1039,7 @@ button:focus-visible {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   margin-bottom: 1.1rem;
 }
 .quote-banner__link-wrap {
@@ -1103,7 +1101,7 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 20rem;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   margin-bottom: 1.75rem;
 }
 .story-stats__item {
@@ -1168,7 +1166,7 @@ button:focus-visible {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 4rem;
-  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 @media (max-width: 960px) {
   .timeline__item {
@@ -1189,7 +1187,7 @@ button:focus-visible {
   border-radius: 50%;
   background-color: #ffffff;
   border: 4px solid #eb6b2f;
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   z-index: 2;
 }
 @media (max-width: 960px) {
@@ -1213,14 +1211,14 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   padding: 0.65rem;
   position: relative;
 }
 .timeline__media:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.07), 0 4px 12px -2px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
 }
 .timeline__img-wrap {
   position: relative;
@@ -1250,7 +1248,7 @@ button:focus-visible {
   font-weight: 700;
   background-color: rgba(255, 255, 255, 0.94);
   color: #151521;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .timeline__badge--bottom-left {
   bottom: 0.85rem;
@@ -1344,7 +1342,7 @@ button:focus-visible {
   border-radius: 20rem;
   font-size: 0.7rem;
   font-weight: 800;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s ease;
 }
 .timeline__paw-btn:hover {
   transform: scale(1.06);
@@ -1381,7 +1379,7 @@ button:focus-visible {
   overflow: hidden;
   max-width: 56rem;
   margin-inline: auto;
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   padding: 3.25rem 2rem;
   text-align: center;
   background: linear-gradient(135deg, #f2f1f7 0%, #f8f2ef 100%);
@@ -1398,7 +1396,7 @@ button:focus-visible {
   justify-content: center;
   margin-inline: auto;
   margin-bottom: 1.15rem;
-  box-shadow: 0 8px 20px -4px rgba(235, 107, 47, 0.45);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .story-cta__title {
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
@@ -1422,7 +1420,7 @@ button:focus-visible {
   border-radius: 20rem;
   font-size: 0.72rem;
   font-weight: 800;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   margin-bottom: 1.5rem;
 }
 .story-cta__actions {
@@ -1454,7 +1452,6 @@ button:focus-visible {
   justify-content: space-between;
   align-items: flex-end;
   gap: 2rem;
-  margin-bottom: 2rem;
 }
 @media (max-width: 768px) {
   .gallery-hero__header {
@@ -1484,8 +1481,8 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 20rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   display: inline-flex;
   align-items: center;
   gap: 1.1rem;
@@ -1559,18 +1556,15 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   padding: 0.85rem;
   display: flex;
   flex-direction: column;
 }
 .gallery-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.07), 0 4px 12px -2px rgba(21, 21, 33, 0.04);
-}
-.gallery-card[hidden] {
-  display: none;
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
 }
 .gallery-card__media {
   position: relative;
@@ -1578,6 +1572,7 @@ button:focus-visible {
   overflow: hidden;
   aspect-ratio: 4/3;
   margin-bottom: 1rem;
+  cursor: zoom-in;
 }
 .gallery-card__img {
   width: 100%;
@@ -1603,32 +1598,13 @@ button:focus-visible {
   border-radius: 20rem;
   font-size: 0.68rem;
   font-weight: 800;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .gallery-card__body {
   padding: 0.25rem 0.5rem 0.5rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-}
-.gallery-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.68rem;
-  font-weight: 800;
-  margin-bottom: 0.45rem;
-}
-.gallery-card__date {
-  color: #1264b8;
-  text-transform: uppercase;
-}
-.gallery-card__location {
-  color: #5a5968;
-  font-weight: 600;
-}
-.gallery-card__location::before {
-  content: "• ";
 }
 .gallery-card__title {
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
@@ -1704,7 +1680,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 .gallery-card__like-btn:hover, .gallery-card__like-btn.is-liked {
   background-color: #eb6b2f;
@@ -1727,7 +1703,7 @@ button:focus-visible {
   padding-top: 0.5rem;
 }
 .tribute-banner__box {
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   padding: 2.5rem 3rem;
   background: linear-gradient(90deg, #fceee5 0%, #f5f2f9 55%, #eef3fc 100%);
   border: 1px solid #e6e2f0;
@@ -1773,6 +1749,164 @@ button:focus-visible {
   gap: 0.85rem;
   flex-wrap: wrap;
   flex-shrink: 0;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 1rem;
+  }
+}
+.lightbox--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(21, 21, 33, 0.82);
+  backdrop-filter: blur(6px);
+}
+.lightbox__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 48rem;
+  max-height: 90dvh;
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  transform: scale(0.96);
+  transition: transform 0.25s ease;
+}
+@media (max-width: 640px) {
+  .lightbox__dialog {
+    padding: 0.75rem;
+  }
+}
+.lightbox--open .lightbox__dialog {
+  transform: scale(1);
+}
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+}
+.lightbox__media {
+  position: relative;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background-color: #f3f1f8;
+}
+.lightbox__img {
+  width: 100%;
+  max-height: 68dvh;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media (max-width: 640px) {
+  .lightbox__img {
+    max-height: 62dvh;
+  }
+}
+.lightbox__caption {
+  padding: 1rem 0.5rem 0.25rem;
+  text-align: center;
+}
+.lightbox__title {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #151521;
+  margin-bottom: 0.35rem;
+}
+.lightbox__text {
+  font-size: 0.85rem;
+  color: #5a5968;
+  line-height: 1.6;
+  max-width: 38rem;
+  margin-inline: auto;
+}
+.lightbox__close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  z-index: 3;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #151521;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.lightbox__close:hover {
+  background-color: #eb6b2f;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+@media (max-width: 640px) {
+  .lightbox__close {
+    top: 1.15rem;
+    right: 1.15rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #9a410e;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.lightbox__nav:hover {
+  background-color: #eb6b2f;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+.lightbox__nav--prev {
+  left: 0.75rem;
+}
+.lightbox__nav--next {
+  right: 0.75rem;
+}
+@media (max-width: 640px) {
+  .lightbox__nav {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.35rem;
+  }
 }
 
 .memorial-hero {
@@ -1836,9 +1970,9 @@ button:focus-visible {
 .memorial-card {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
-  border-radius: 2rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   max-width: 54rem;
   margin-inline: auto;
   padding: 1.25rem 1.25rem 2.25rem;
@@ -1880,12 +2014,12 @@ button:focus-visible {
 .memorial-card__badge--light {
   background-color: rgba(255, 255, 255, 0.94);
   color: #151521;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .memorial-card__badge--orange {
   background-color: #eb6b2f;
   color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(235, 107, 47, 0.45);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .memorial-card__body {
   text-align: center;
@@ -1953,8 +2087,8 @@ button:focus-visible {
   background-color: #ffffff;
   border: 1px solid #e6e2f0;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   padding: 1.5rem 1.65rem;
   position: relative;
   overflow: hidden;
@@ -2086,11 +2220,11 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .dedication-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06), 0 2px 6px -1px rgba(21, 21, 33, 0.03);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
   background-color: #ffffff;
 }
 .dedication-card__icon {
@@ -2156,7 +2290,7 @@ button:focus-visible {
 }
 .dedication-card__fav-btn {
   color: #5a5968;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s ease, color 0.25s ease;
 }
 .dedication-card__fav-btn:hover, .dedication-card__fav-btn.is-active {
   color: #eb6b2f;
@@ -2177,7 +2311,7 @@ button:focus-visible {
 .rainbow-bridge__box {
   max-width: 54rem;
   margin-inline: auto;
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   padding: 3.25rem 2rem;
   text-align: center;
   background: linear-gradient(180deg, #f2f0f7 0%, #eceaf4 100%);
@@ -2194,7 +2328,7 @@ button:focus-visible {
   justify-content: center;
   margin-inline: auto;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 6px rgba(21, 21, 33, 0.04);
+  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
 }
 .rainbow-bridge__kicker {
   display: block;
@@ -2232,34 +2366,5 @@ button:focus-visible {
 }
 .rainbow-bridge__counter-icon {
   color: #9a410e;
-  display: inline-flex;
-}
-
-.toast {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1.25rem;
-  background-color: #151521;
-  color: #ffffff;
-  border-radius: 20rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  box-shadow: 0 24px 48px -12px rgba(21, 21, 33, 0.12);
-  transform: translateY(150%);
-  opacity: 0;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-.toast--visible {
-  transform: translateY(0);
-  opacity: 1;
-}
-.toast__icon {
-  color: #eb6b2f;
   display: inline-flex;
 }/*# sourceMappingURL=styles.css.map */

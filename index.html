@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-
-  <!-- CABECERA PRINCIPAL -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -85,31 +86,15 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <!-- SECCIÓN HERO -->
     <section class="hero">
-      <figure class="hero__media">
-        <img
-          src="img/bruno-fallback.jpg"
-          alt="Bruno corriendo feliz entre flores silvestres bajo el sol dorado"
-          class="hero__img"
-          width="1200"
-          height="636"
-        >
-      </figure>
-
+      <video class="hero__media" width="100%" autoplay muted loop>
+        <source src="img/video_hero.mp4" type="video/mp4">
+        <source src="img/video_hero.webm" type="video/webm">
+      </video>
       <div class="hero__content">
-        <p class="hero__kicker">
-          <span class="hero__kicker-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 15-3.5 2 1-4-3-2.7 4-.3L12 8l1.5 4 4 .3-3 2.7 1 4z"></path>
-            </svg>
-          </span>
-          <span>EL PERRO MÁS FELIZ DEL MUNDO • POR SIEMPRE</span>
-        </p>
 
-        <h1 class="hero__title">BRUNO, BRUNIS, BROMAS, GOMAS</h1>
+        <h1 class="hero__title">BRUNO, BRUNIS, BROMAS, GOMAS...</h1>
 
         <p class="hero__subtitle">Muchos nombres, un solo ser lleno de amor incondicional.</p>
 
@@ -161,7 +146,6 @@
       </div>
     </section>
 
-    <!-- SECCIÓN ESENCIA: ASÍ ERA -->
     <section class="essence">
       <header class="section-header">
         <span class="badge badge--warm">
@@ -175,7 +159,6 @@
       </header>
 
       <div class="essence__grid">
-        <!-- Tarjeta 01 -->
         <article class="essence-card essence-card--warm">
           <div>
             <header class="essence-card__header">
@@ -206,7 +189,6 @@
           </footer>
         </article>
 
-        <!-- Tarjeta 02 -->
         <article class="essence-card essence-card--blue">
           <div>
             <header class="essence-card__header">
@@ -237,7 +219,6 @@
           </footer>
         </article>
 
-        <!-- Tarjeta 03 -->
         <article class="essence-card essence-card--cyan">
           <div>
             <header class="essence-card__header">
@@ -266,7 +247,6 @@
       </div>
     </section>
 
-    <!-- SECCIÓN DESTACADA: LUGAR DONDE CORRIA FELIZ -->
     <section class="highlight">
       <div class="highlight__box">
         <div class="highlight__content">
@@ -329,7 +309,6 @@
       </div>
     </section>
 
-    <!-- SECCIÓN CITA DESTACADA -->
     <section class="quote-banner">
       <h2 class="sr-only">Dedicatoria principal a Bruno</h2>
 
@@ -349,7 +328,6 @@
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -378,7 +356,6 @@
     </div>
   </footer>
 
-  <!-- NOTIFICACIÓN INTERACTIVA -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Luz encendida en memoria de Bruno</span>
