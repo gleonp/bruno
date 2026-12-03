@@ -206,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
   const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
 
+
   if (lightboxEl && lightboxImg && galleryCards.length) {
     let currentIndex = 0;
 
