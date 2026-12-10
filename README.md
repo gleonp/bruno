@@ -48,7 +48,7 @@ flowchart TD
 
 - **Menú hamburguesa:** Presente en todo el sitio.
 - **Mostrar el toast (alerta emergente en la derecha abajo)**: Presente en todo el sitio.
-- **Formatear números y gestional el localStorage para guardar datos:** Presente en todo el sitio.
+- **Formatear números y gestion del localStorage para guardar datos:** Presente en todo el sitio.
 - **Botones para los diferentes contadores (velas, caricias, huellitas):** Presente en todo el sitio.
 - **Filtro de historias:** en historias.html
 - **Sumar huellitas y guardar favoritos en historias:** en historias.html
