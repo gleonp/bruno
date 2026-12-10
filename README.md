@@ -16,7 +16,7 @@ Puedes ver el sitio en vivo en: **[https://brunoperro.netlify.app/](https://brun
 ```text
 ├── index.html        # Página de inicio
 ├── historias.html    # Línea de tiempo con sus etapas
-├── galeria.html      # Galería de fotos filtrable
+├── galeria.html      # Galería
 ├── memoria.html      # Homenaje y dedicatorias
 ├── css/
 │   ├── styles.scss   # Archivo fuente SASS (BEM)
