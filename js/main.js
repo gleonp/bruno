@@ -4,18 +4,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainNav = document.getElementById('main-nav');
 
   if (btnMenuToggle && mainNav) {
+    function setMenuOpen(isOpen) {
+      mainNav.classList.toggle('header__nav--open', isOpen);
+      btnMenuToggle.classList.toggle('header__toggle--active', isOpen);
+      document.body.classList.toggle('has-menu-open', isOpen);
+      btnMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      btnMenuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+      );
+    }
+
     btnMenuToggle.addEventListener('click', () => {
-      mainNav.classList.toggle('header__nav--open');
-      btnMenuToggle.classList.toggle('header__toggle--active');
-      document.body.classList.toggle('has-menu-open');
+      const isOpen = !mainNav.classList.contains('header__nav--open');
+      setMenuOpen(isOpen);
     });
 
     mainNav.querySelectorAll('.header__link').forEach((link) => {
       link.addEventListener('click', () => {
-        mainNav.classList.remove('header__nav--open');
-        btnMenuToggle.classList.remove('header__toggle--active');
-        document.body.classList.remove('has-menu-open');
+        setMenuOpen(false);
       });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('header__nav--open')) {
+        setMenuOpen(false);
+        btnMenuToggle.focus();
+      }
     });
   }
 
