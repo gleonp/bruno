@@ -2,7 +2,7 @@
 
 Este proyecto es una web conmemorativa dedicada a Bruno, maquetada a partir del diseño hecho en Figma. La idea fue construir un sitio cálido para recopilar su esencia, sus historias por etapas, una galería de fotos y las dedicatorias de la familia.
 
-Puedes ver el sitio en vivo en: **[https://brunoperro.netlify.app/](https://brunoperro.netlify.app/)**
+Puedes ver el sitio en vivo en: **[https://gleonp.github.io/bruno/](https://gleonp.github.io/bruno/)**
 
 ## Qué se hizo en el proyecto
 
