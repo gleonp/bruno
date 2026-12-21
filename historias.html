@@ -21,10 +21,16 @@
   <meta property="og:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp" />
   <meta property="og:site_name" content="Bruno - Crónica biográfica y recuerdos" />
   <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://brunoperro.netlify.app/historias.html">
+  <meta name="twitter:title" content="Bruno — Historias | Crónica biográfica y recuerdos">
+  <meta name="twitter:description" content="Mis historias y momentos inolvidables: crónica biográfica de los 15 años compartidos junto a Bruno, desde el día que llegó a casa hasta sus años de madurez.">
+  <meta name="twitter:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp">
 
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <!-- Cabecera principal -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -98,7 +104,9 @@
     </div>
   </header>
 
+  <!-- Contenido principal -->
   <main class="main">
+    <!-- Cabecera de historias y filtros -->
     <section class="page-hero">
       <span class="badge badge--warm">
         <span class="badge__icon" aria-hidden="true">
@@ -147,50 +155,66 @@
         </li>
       </ul>
 
-      <div class="filter-bar filter-bar--center">
-        <button
-          type="button"
-          class="filter-bar__btn filter-bar__btn--active-brown"
-          data-filter="all"
-           data-active-class="filter-bar__btn--active-brown"
-        >
-          Todos los Recuerdos
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="llegada"
-          data-active-class="filter-bar__btn--active-brown"
-        >
-          Llegada
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="aventuras"
-          data-active-class="filter-bar__btn--active-brown"
-        >
-          Aventuras
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="celebraciones"
-          data-active-class="filter-bar__btn--active-brown"
-        >
-          Celebraciones
-        </button>
-        <button
-          type="button"
-          class="filter-bar__btn"
-          data-filter="serenidad"
-          data-active-class="filter-bar__btn--active-brown"
-        >
-          Serenidad
-        </button>
-      </div>
+      <ul class="filter-bar filter-bar--center">
+        <li class="filter-bar__item">
+          <button
+            type="button"
+            class="filter-bar__btn filter-bar__btn--active-brown"
+            data-filter="all"
+            data-active-class="filter-bar__btn--active-brown"
+            aria-label="Mostrar todos los recuerdos"
+          >
+            Todos los Recuerdos
+          </button>
+        </li>
+        <li class="filter-bar__item">
+          <button
+            type="button"
+            class="filter-bar__btn"
+            data-filter="llegada"
+            data-active-class="filter-bar__btn--active-brown"
+            aria-label="Filtrar recuerdos por llegada"
+          >
+            Llegada
+          </button>
+        </li>
+        <li class="filter-bar__item">
+          <button
+            type="button"
+            class="filter-bar__btn"
+            data-filter="aventuras"
+            data-active-class="filter-bar__btn--active-brown"
+            aria-label="Filtrar recuerdos por aventuras"
+          >
+            Aventuras
+          </button>
+        </li>
+        <li class="filter-bar__item">
+          <button
+            type="button"
+            class="filter-bar__btn"
+            data-filter="celebraciones"
+            data-active-class="filter-bar__btn--active-brown"
+            aria-label="Filtrar recuerdos por celebraciones"
+          >
+            Celebraciones
+          </button>
+        </li>
+        <li class="filter-bar__item">
+          <button
+            type="button"
+            class="filter-bar__btn"
+            data-filter="serenidad"
+            data-active-class="filter-bar__btn--active-brown"
+            aria-label="Filtrar recuerdos por serenidad"
+          >
+            Serenidad
+          </button>
+        </li>
+      </ul>
     </section>
 
+    <!-- Línea de tiempo de recuerdos -->
     <section class="timeline">
       <h2 class="sr-only">Línea de tiempo de recuerdos de Bruno</h2>
 
@@ -458,6 +482,7 @@
       </ol>
     </section>
 
+    <!-- Banner final de historias -->
     <section class="story-cta">
       <div class="story-cta__box">
         <div class="story-cta__icon" aria-hidden="true">♡</div>
@@ -473,7 +498,12 @@
         </p>
 
         <div class="story-cta__actions">
-          <button type="button" class="btn btn--brown" id="btn-save-favorites">
+          <button
+            type="button"
+            class="btn btn--brown"
+            id="btn-save-favorites"
+            aria-label="Guardar historias en favoritos familiares"
+          >
             <span class="btn__icon" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -497,6 +527,7 @@
     </section>
   </main>
 
+  <!-- Pie de página -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -525,6 +556,7 @@
     </div>
   </footer>
 
+  <!-- Notificación flotante -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Huellita añadida al recuerdo</span>

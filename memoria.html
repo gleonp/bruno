@@ -21,10 +21,16 @@
   <meta property="og:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp" />
   <meta property="og:site_name" content="Bruno - Homenaje y dedicatorias de amor" />
   <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://brunoperro.netlify.app/memoria.html">
+  <meta name="twitter:title" content="Bruno — En memoria | Homenaje y dedicatorias de amor">
+  <meta name="twitter:description" content="En memoria de Bruno: homenaje de gratitud perpetua, retrato conmemorativo, huella de vida y dedicatorias de amor de toda su familia.">
+  <meta name="twitter:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp">
 
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <!-- Cabecera principal -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -98,7 +104,9 @@
     </div>
   </header>
 
+  <!-- Contenido principal -->
   <main class="main">
+    <!-- Cabecera del memorial -->
     <section class="memorial-hero">
       <p class="memorial-hero__kicker">
         <span aria-hidden="true">♥</span>
@@ -112,6 +120,7 @@
       </p>
     </section>
 
+    <!-- Retrato conmemorativo -->
     <section class="memorial-feature">
       <h2 class="sr-only">Retrato y mensaje eterno de Bruno</h2>
 
@@ -152,6 +161,7 @@
       </div>
     </section>
 
+    <!-- Estadísticas de recuerdo -->
     <section class="memorial-stats">
       <h2 class="sr-only">Huella vital de Bruno</h2>
 
@@ -193,6 +203,7 @@
       </div>
     </section>
 
+    <!-- Dedicatorias familiares -->
     <section id="dedicatorias" class="dedications">
       <div class="dedications__inner">
         <header class="dedications__header">
@@ -279,9 +290,25 @@
             </footer>
           </article>
         </div>
+
+        <!-- Acción para abrir formulario de nueva dedicatoria -->
+        <div class="dedications__actions">
+          <button
+            type="button"
+            class="btn btn--brown"
+            id="btn-open-dedication"
+            aria-label="Abrir formulario para escribir una dedicatoria a Bruno"
+            aria-haspopup="dialog"
+            aria-controls="dedication-modal"
+          >
+            <span class="btn__icon" aria-hidden="true">✎</span>
+            <span>Escribir una dedicatoria</span>
+          </button>
+        </div>
       </div>
     </section>
 
+    <!-- Sección puente del arcoíris -->
     <section class="rainbow-bridge">
       <div class="rainbow-bridge__box">
         <div class="rainbow-bridge__icon" aria-hidden="true">✾</div>
@@ -300,6 +327,7 @@
           id="btn-memorial-candle"
           data-counter-key="bruno_velas_memoria"
           data-initial="1248"
+          aria-label="Encender vela en memoria de Bruno"
         >
           <span class="btn__icon" aria-hidden="true">♥</span>
           <span>Descansa en paz, fiel amigo Bruno</span>
@@ -313,6 +341,7 @@
     </section>
   </main>
 
+  <!-- Pie de página -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -341,6 +370,95 @@
     </div>
   </footer>
 
+  <!-- Modal con formulario de dedicatoria -->
+  <div
+    id="dedication-modal"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dedication-modal-title"
+    aria-hidden="true"
+  >
+    <div class="lightbox__backdrop" id="dedication-backdrop"></div>
+
+    <div class="lightbox__dialog lightbox__dialog--form">
+      <button
+        type="button"
+        class="lightbox__close"
+        id="btn-dedication-close"
+        aria-label="Cerrar formulario de dedicatoria"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+
+      <header class="dedication-modal__header">
+        <span class="dedication-modal__kicker">Homenaje familiar</span>
+        <h3 class="dedication-modal__title" id="dedication-modal-title">
+          Escribe una dedicatoria para Bruno
+        </h3>
+        <p class="dedication-modal__subtitle">
+          Comparte unas palabras desde el corazón en memoria de nuestro fiel amigo.
+        </p>
+      </header>
+
+      <form
+        id="dedication-form"
+        class="dedication-form"
+        action="#"
+        method="post"
+        enctype="application/x-www-form-urlencoded"
+      >
+        <div class="dedication-form__group">
+          <label for="dedication-name" class="dedication-form__label">Tu nombre</label>
+          <input
+            type="text"
+            id="dedication-name"
+            name="nombre"
+            class="dedication-form__input"
+            placeholder="Ej. Laura, familia de Bruno..."
+            required
+            maxlength="80"
+          >
+        </div>
+
+        <div class="dedication-form__group">
+          <label for="dedication-message" class="dedication-form__label">Dedicatoria</label>
+          <textarea
+            id="dedication-message"
+            name="dedicatoria"
+            class="dedication-form__textarea"
+            rows="4"
+            placeholder="Escribe un recuerdo especial o unas palabras de cariño..."
+            required
+            maxlength="400"
+          ></textarea>
+        </div>
+
+        <div class="dedication-form__actions">
+          <button
+            type="button"
+            class="btn btn--white"
+            id="btn-cancel-dedication"
+            aria-label="Cancelar y cerrar formulario"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn--brown"
+            id="btn-submit-dedication"
+            aria-label="Añadir dedicatoria en memoria de Bruno"
+          >
+            <span class="btn__icon" aria-hidden="true">♥</span>
+            <span>Añadir dedicatoria</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Vela encendida en memoria de Bruno</span>

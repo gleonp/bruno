@@ -21,10 +21,16 @@
   <meta property="og:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp" />
   <meta property="og:site_name" content="Bruno - Memorial de nuestro niño adorado" />
   <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://brunoperro.netlify.app/">
+  <meta name="twitter:title" content="Bruno — Inicio | Memorial de nuestro niño adorado">
+  <meta name="twitter:description" content="Memorial de Bruno: un homenaje lleno de amor incondicional para el perro más feliz del mundo. Descubre sus historias, galería de fotos y dedicatorias.">
+  <meta name="twitter:image" content="https://brunoperro.netlify.app/img/bruno_historia_02.webp">
 
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <!-- Cabecera principal -->
   <header class="header">
     <div class="header__top">
       <a href="index.html" class="header__logo" aria-label="Bruno - Ir al inicio">BRUNO</a>
@@ -98,7 +104,9 @@
     </div>
   </header>
 
+  <!-- Contenido principal -->
   <main class="main">
+    <!-- Sección hero -->
     <section class="hero">
       <video class="hero__media" width="100%" autoplay muted loop playsinline>
         <source src="img/video_hero.mp4" type="video/mp4">
@@ -158,6 +166,7 @@
       </div>
     </section>
 
+    <!-- Sección de esencia -->
     <section class="essence">
       <header class="section-header">
         <span class="badge badge--warm">
@@ -259,6 +268,7 @@
       </div>
     </section>
 
+    <!-- Sección destacada del parque -->
     <section class="highlight">
       <div class="highlight__box">
         <div class="highlight__content">
@@ -314,6 +324,7 @@
             id="btn-home-candle"
             data-counter-key="bruno_luces_inicio"
             data-initial="482"
+            aria-label="Encender una luz en memoria de Bruno"
           >
             Encender una luz
           </button>
@@ -321,6 +332,7 @@
       </div>
     </section>
 
+    <!-- Sección de cita destacada -->
     <section class="quote-banner">
       <h2 class="sr-only">Dedicatoria principal a Bruno</h2>
 
@@ -340,6 +352,7 @@
     </section>
   </main>
 
+  <!-- Pie de página -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
@@ -368,6 +381,7 @@
     </div>
   </footer>
 
+  <!-- Notificación flotante -->
   <div id="toast" class="toast">
     <span class="toast__icon" aria-hidden="true">♥</span>
     <span id="toast-message" class="toast__message">Luz encendida en memoria de Bruno</span>

@@ -1,4 +1,35 @@
 @charset "UTF-8";
+/* --------------------------------------------------------------------------
+   CUSTOM PROPERTIES Y VARIABLES SASS
+   -------------------------------------------------------------------------- */
+:root {
+  --color-bg: #faf9fc;
+  --color-bg-soft: #f3f1f8;
+  --color-white: #ffffff;
+  --color-text: #151521;
+  --color-text-muted: #5a5968;
+  --color-primary: #eb6b2f;
+  --color-brown: #9a410e;
+  --color-warm-soft: #fbece2;
+  --color-blue: #1264b8;
+  --color-blue-soft: #e8f1ff;
+  --color-border: #e6e2f0;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 20rem;
+  --shadow-sm: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  --shadow-md: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  --transition: 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   MIXINS REUTILIZABLES
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   RESET Y ESTILOS BASE
+   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -15,9 +46,9 @@ html {
 }
 
 body {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #151521;
-  background-color: #faf9fc;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
@@ -44,10 +75,10 @@ ol {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color var(--transition);
 }
 a:focus-visible {
-  outline: 2px solid #eb6b2f;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -65,7 +96,7 @@ button {
   cursor: pointer;
 }
 button:focus-visible {
-  outline: 2px solid #eb6b2f;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -85,17 +116,21 @@ button:focus-visible {
   flex: 1;
 }
 
+/* --------------------------------------------------------------------------
+   LAYOUT GLOBAL: HEADER, BREADCRUMB Y FOOTER
+   -------------------------------------------------------------------------- */
+/* Cabecera fija superior y navegación móvil */
 .header {
-  background-color: #ffffff;
+  background-color: var(--color-white);
   position: sticky;
   top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 0 #e6e2f0;
+  z-index: 5;
+  box-shadow: 0 1px 0 var(--color-border);
 }
 .header__top {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -113,13 +148,13 @@ button:focus-visible {
 }
 .header__logo {
   position: relative;
-  z-index: 120;
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  z-index: 7;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #151521;
+  color: var(--color-text);
 }
 .header__toggle {
   display: none;
@@ -127,24 +162,24 @@ button:focus-visible {
 @media (max-width: 768px) {
   .header__toggle {
     position: relative;
-    z-index: 120;
+    z-index: 7;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    background-color: #fbece2;
-    color: #9a410e;
+    background-color: var(--color-warm-soft);
+    color: var(--color-brown);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    transition: transform var(--transition), background-color var(--transition), color var(--transition);
   }
   .header__toggle:hover {
     transform: scale(1.06);
   }
   .header__toggle--active {
-    background-color: #eb6b2f;
-    color: #ffffff;
-    box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-sm);
   }
 }
 .header__toggle-paw {
@@ -163,16 +198,16 @@ button:focus-visible {
   display: inline-flex;
 }
 .header__nav {
-  background-color: #f3f1f8;
+  background-color: var(--color-bg-soft);
   padding: 0.3rem;
-  border-radius: 20rem;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(21, 21, 33, 0.04);
 }
 @media (max-width: 768px) {
   .header__nav {
     position: fixed;
     inset: 0;
-    z-index: 110;
+    z-index: 6;
     width: 100vw;
     height: 100dvh;
     background: linear-gradient(160deg, #faf9fc 0%, #f3f1f8 55%, #fbece2 100%);
@@ -187,7 +222,7 @@ button:focus-visible {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-1rem);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
   }
   .header__nav--open {
     opacity: 1;
@@ -219,12 +254,12 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 0.45rem 1.15rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #5a5968;
-  border-radius: 20rem;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition: all var(--transition);
 }
 @media (max-width: 768px) {
   .header__link {
@@ -233,31 +268,30 @@ button:focus-visible {
     font-size: 1.2rem;
     font-weight: 800;
     background-color: rgba(255, 255, 255, 0.78);
-    box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+    box-shadow: var(--shadow-sm);
   }
 }
 .header__link:hover {
-  color: #151521;
+  color: var(--color-text);
 }
 .header__link--active {
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   box-shadow: 0 3px 10px rgba(235, 107, 47, 0.35);
 }
 .header__link--active:hover {
-  color: #ffffff;
-  background-color: #eb6b2f;
+  color: var(--color-white);
+  background-color: var(--color-primary);
 }
 .header__subbar {
-  border-top: 1px solid #e6e2f0;
-  border-bottom: 1px solid #e6e2f0;
-  background-color: #ffffff;
-  font-size: 0.75rem;
+  border-block: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  font-size: 0.875rem;
 }
 .header__subbar-inner {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -284,55 +318,57 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   font-style: italic;
   font-weight: 500;
 }
 .header__epigraph-icon {
-  color: #eb6b2f;
+  color: var(--color-primary);
   flex-shrink: 0;
   display: inline-flex;
 }
 
+/* Migas de pan */
 .breadcrumb__list {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .breadcrumb__item {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .breadcrumb__item + .breadcrumb__item::before {
   content: "›";
-  color: #5a5968;
+  color: var(--color-text-muted);
   font-weight: 700;
 }
 .breadcrumb__link {
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .breadcrumb__link:hover {
-  color: #eb6b2f;
+  color: var(--color-primary);
 }
 .breadcrumb__current {
-  color: #9a410e;
+  color: var(--color-brown);
   font-weight: 800;
 }
 
+/* Pie de página global */
 .footer {
-  background-color: #f3f1f8;
-  border-top: 1px solid #e6e2f0;
+  background-color: var(--color-bg-soft);
+  border-top: 1px solid var(--color-border);
   margin-top: 4.5rem;
   padding-block: 3rem;
 }
 .footer__container {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -357,26 +393,26 @@ button:focus-visible {
 }
 @media (max-width: 960px) {
   .footer__brand {
-    margin-inline: auto;
+    margin: 0 auto;
   }
 }
 .footer__logo {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.5rem;
 }
 .footer__logo-icon {
-  color: #9a410e;
+  color: var(--color-brown);
   display: inline-flex;
 }
 .footer__description {
-  font-size: 0.78rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.55;
 }
 .footer__menu {
@@ -387,17 +423,17 @@ button:focus-visible {
   justify-content: center;
 }
 .footer__link {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .footer__link:hover {
-  color: #eb6b2f;
+  color: var(--color-primary);
 }
 .footer__legal {
   text-align: right;
-  font-size: 0.72rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.5;
 }
 @media (max-width: 960px) {
@@ -407,9 +443,13 @@ button:focus-visible {
 }
 .footer__copyright {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
+/* --------------------------------------------------------------------------
+   COMPONENTES REUTILIZABLES (BOTONES, BADGES, ENCABEZADOS, FILTROS, TOAST)
+   -------------------------------------------------------------------------- */
+/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -418,8 +458,8 @@ button:focus-visible {
   padding: 0.8rem 1.5rem;
   font-size: 0.875rem;
   font-weight: 700;
-  border-radius: 20rem;
-  transition: all 0.25s ease;
+  border-radius: var(--radius-pill);
+  transition: all var(--transition);
   text-align: center;
   line-height: 1.2;
 }
@@ -429,31 +469,34 @@ button:focus-visible {
   justify-content: center;
   flex-shrink: 0;
 }
+.btn__icon--warm {
+  color: var(--color-brown);
+}
 .btn--primary {
-  background-color: #eb6b2f;
-  color: #ffffff;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
 }
 .btn--primary:hover {
-  background-color: #eb6b2f;
+  background-color: var(--color-primary);
   transform: translateY(-2px);
 }
 .btn--light {
-  background-color: #ffffff;
-  color: #151521;
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
 }
 .btn--light:hover {
   background-color: #f9f8fc;
   transform: translateY(-2px);
 }
 .btn--brown {
-  background-color: #9a410e;
-  color: #ffffff;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-brown);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
 }
 .btn--brown:hover {
-  background-color: #9a410e;
+  background-color: var(--color-brown);
   transform: translateY(-2px);
 }
 .btn--brown.is-active {
@@ -461,31 +504,32 @@ button:focus-visible {
   box-shadow: 0 8px 20px -4px rgba(31, 122, 76, 0.35);
 }
 .btn--white {
-  background-color: #ffffff;
-  color: #151521;
-  border: 1px solid #e6e2f0;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 .btn--white:hover {
-  border-color: #e6e2f0;
+  border-color: var(--color-border);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 .btn--sm {
   padding: 0.55rem 1.2rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
+/* Etiquetas y distintivos */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.6875rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  border-radius: 20rem;
+  border-radius: var(--radius-pill);
   line-height: 1.2;
 }
 .badge__icon {
@@ -494,45 +538,45 @@ button:focus-visible {
   flex-shrink: 0;
 }
 .badge--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .badge--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .badge--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .badge--white {
   background-color: rgba(255, 255, 255, 0.94);
-  color: #151521;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
   backdrop-filter: blur(8px);
 }
 
+/* Encabezado centrado de sección */
 .section-header {
   text-align: center;
   max-width: 36rem;
-  margin-inline: auto;
-  margin-bottom: 2.75rem;
+  margin: 0 auto 2.75rem;
 }
 .section-header__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.2vw, 2.35rem);
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   letter-spacing: -0.02em;
-  margin-top: 0.75rem;
-  margin-bottom: 0.6rem;
+  margin: 0.75rem 0 0.6rem;
 }
 .section-header__subtitle {
   font-size: 0.9375rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
+/* Barra de filtros */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -542,51 +586,55 @@ button:focus-visible {
 .filter-bar--center {
   justify-content: center;
 }
+.filter-bar__item {
+  display: inline-flex;
+}
 .filter-bar__btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 1.1rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #5a5968;
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 20rem;
-  transition: all 0.25s ease;
+  color: var(--color-text-muted);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: all var(--transition);
 }
 .filter-bar__btn:hover {
-  color: #151521;
-  border-color: #e6e2f0;
+  color: var(--color-text);
+  border-color: var(--color-border);
 }
 .filter-bar__btn--active-brown {
-  background-color: #9a410e;
-  color: #ffffff;
-  border-color: #9a410e;
+  background-color: var(--color-brown);
+  color: var(--color-white);
+  border-color: var(--color-brown);
   box-shadow: 0 4px 12px rgba(154, 65, 14, 0.25);
 }
 .filter-bar__btn--active-brown:hover {
-  color: #ffffff;
+  color: var(--color-white);
 }
 
+/* Aviso flotante de confirmación */
 .toast {
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  z-index: 200;
+  z-index: 9;
   display: flex;
   align-items: center;
   gap: 0.65rem;
   padding: 0.85rem 1.25rem;
-  background-color: #151521;
-  color: #ffffff;
-  border-radius: 20rem;
-  font-size: 0.8125rem;
+  background-color: var(--color-text);
+  color: var(--color-white);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  box-shadow: var(--shadow-md);
   transform: translateY(150%);
   opacity: 0;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform var(--transition), opacity var(--transition);
   pointer-events: none;
 }
 .toast--visible {
@@ -594,10 +642,14 @@ button:focus-visible {
   opacity: 1;
 }
 .toast__icon {
-  color: #eb6b2f;
+  color: var(--color-primary);
   display: inline-flex;
 }
 
+/* --------------------------------------------------------------------------
+   INICIO
+   -------------------------------------------------------------------------- */
+/* Sección hero con vídeo de fondo */
 .hero {
   position: relative;
   min-height: 36rem;
@@ -611,7 +663,7 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(25, 18, 12, 0.18) 0%, rgba(25, 18, 12, 0.35) 55%, rgba(250, 249, 252, 0.85) 90%, #faf9fc 100%);
+  background: linear-gradient(180deg, rgba(25, 18, 12, 0.18) 0%, rgba(25, 18, 12, 0.35) 55%, rgba(250, 249, 252, 0.85) 90%, var(--color-bg) 100%);
 }
 @media (min-width: 960px) {
   .hero {
@@ -633,20 +685,20 @@ button:focus-visible {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background-color: #9a410e;
+  background-color: var(--color-brown);
 }
 .hero__content {
   position: relative;
   z-index: 2;
   max-width: 54rem;
   text-align: center;
-  margin-inline: auto;
+  margin: 0 auto;
 }
 .hero__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.8vw, 3.5rem);
   font-weight: 900;
-  color: #ffffff;
+  color: var(--color-white);
   letter-spacing: 0.01em;
   line-height: 1.12;
   text-transform: uppercase;
@@ -676,11 +728,11 @@ button:focus-visible {
   background-color: rgba(45, 42, 38, 0.42);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20rem;
-  color: #ffffff;
-  font-size: 0.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-size: 0.875rem;
   font-weight: 600;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform var(--transition), background-color var(--transition);
 }
 .hero__counter:hover {
   background-color: rgba(45, 42, 38, 0.6);
@@ -690,10 +742,11 @@ button:focus-visible {
   font-weight: 800;
 }
 
+/* Rejilla y tarjetas de esencia */
 .essence {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -716,11 +769,11 @@ button:focus-visible {
 }
 
 .essence-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   position: relative;
   overflow: hidden;
   padding: 2rem;
@@ -730,7 +783,7 @@ button:focus-visible {
 }
 .essence-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  box-shadow: var(--shadow-md);
 }
 .essence-card::before {
   content: "";
@@ -770,36 +823,36 @@ button:focus-visible {
   justify-content: center;
 }
 .essence-card__icon--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .essence-card__icon--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .essence-card__icon--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .essence-card__tag {
   padding: 0.3rem 0.75rem;
-  border-radius: 20rem;
-  font-size: 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 .essence-card__tag--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .essence-card__tag--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .essence-card__tag--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .essence-card__body {
   position: relative;
@@ -807,15 +860,15 @@ button:focus-visible {
   margin-bottom: 1.75rem;
 }
 .essence-card__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.75rem;
 }
 .essence-card__text {
-  font-size: 0.85rem;
-  color: #5a5968;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
   line-height: 1.65;
 }
 .essence-card__footer {
@@ -824,23 +877,24 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 .essence-card__footer--warm {
-  color: #9a410e;
+  color: var(--color-brown);
 }
 .essence-card__footer--blue {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .essence-card__footer--cyan {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 
+/* Bloque destacado del parque y contador de luces */
 .highlight {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -852,8 +906,8 @@ button:focus-visible {
   padding-block: 1rem 3.5rem;
 }
 .highlight__box {
-  background-color: #f3f1f8;
-  border-radius: 1.5rem;
+  background-color: var(--color-bg-soft);
+  border-radius: var(--radius-lg);
   padding: 2.75rem 3rem;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -870,21 +924,21 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  color: #9a410e;
+  color: var(--color-brown);
   margin-bottom: 0.5rem;
 }
 .highlight__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.5vw, 1.85rem);
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.75rem;
 }
 .highlight__text {
-  font-size: 0.875rem;
-  color: #5a5968;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
   max-width: 38rem;
   line-height: 1.65;
   margin-bottom: 1.5rem;
@@ -900,30 +954,30 @@ button:focus-visible {
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 1rem;
-  background-color: #ffffff;
-  border-radius: 20rem;
-  font-size: 0.76rem;
-  color: #5a5968;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-white);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
 }
 .highlight__pill strong {
-  color: #151521;
+  color: var(--color-text);
   font-weight: 800;
 }
 .highlight__pill-icon {
-  color: #9a410e;
+  color: var(--color-brown);
   display: inline-flex;
 }
 .highlight__pill-icon--blue {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 
 .candle-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   padding: 1.75rem 2.25rem;
   text-align: center;
   min-width: 14.5rem;
@@ -932,14 +986,13 @@ button:focus-visible {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
-  margin-bottom: 0.85rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin: 0 auto 0.85rem;
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 .candle-card__icon.is-lit {
   box-shadow: 0 0 24px rgba(235, 107, 47, 0.55);
@@ -947,24 +1000,24 @@ button:focus-visible {
 }
 .candle-card__count {
   display: block;
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 900;
-  color: #151521;
+  color: var(--color-text);
   line-height: 1.1;
 }
 .candle-card__label {
   display: block;
-  font-size: 0.72rem;
-  color: #5a5968;
-  margin-top: 0.2rem;
-  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0.2rem 0 1rem;
 }
 
+/* Banner de cita destacada */
 .quote-banner {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -978,11 +1031,11 @@ button:focus-visible {
 .quote-banner__box {
   position: relative;
   overflow: hidden;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-lg);
   padding: 3.75rem 2rem;
   text-align: center;
   background: linear-gradient(135deg, #eef4fc 0%, #f7f5fb 50%, #fdf1ea 100%);
-  border: 1px solid #e6e2f0;
+  border: 1px solid var(--color-border);
 }
 .quote-banner__box::before, .quote-banner__box::after {
   font-family: Georgia, serif;
@@ -1010,54 +1063,56 @@ button:focus-visible {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background-color: #ffffff;
-  color: #9a410e;
+  background-color: var(--color-white);
+  color: var(--color-brown);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  margin: 0 auto 1.5rem;
+  box-shadow: var(--shadow-sm);
 }
 .quote-banner__quote {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   max-width: 38rem;
-  margin-inline: auto;
+  margin: 0 auto 1.5rem;
   line-height: 1.35;
-  margin-bottom: 1.5rem;
 }
 .quote-banner__caption {
   display: inline-block;
   padding: 0.35rem 1.1rem;
-  background-color: #ffffff;
-  color: #9a410e;
-  border-radius: 20rem;
-  font-size: 0.68rem;
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 1.1rem;
 }
 .quote-banner__link-wrap {
   display: block;
 }
 .quote-banner__link {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .quote-banner__link:hover {
   text-decoration: underline;
 }
 
+/* --------------------------------------------------------------------------
+   HISTORIAS
+   -------------------------------------------------------------------------- */
+/* Cabecera y estadísticas de historias */
 .page-hero {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1066,29 +1121,25 @@ button:focus-visible {
   }
 }
 .page-hero {
-  padding-top: 3.5rem;
-  padding-bottom: 2.5rem;
+  padding-block: 3.5rem 2.5rem;
   text-align: center;
 }
 .page-hero__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 900;
-  color: #151521;
+  color: var(--color-text);
   letter-spacing: -0.025em;
   line-height: 1.15;
   max-width: 36rem;
-  margin-inline: auto;
-  margin-top: 0.85rem;
-  margin-bottom: 0.85rem;
+  margin: 0.85rem auto;
 }
 .page-hero__subtitle {
   font-size: 0.95rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   max-width: 35rem;
-  margin-inline: auto;
+  margin: 0 auto 1.5rem;
   line-height: 1.65;
-  margin-bottom: 1.5rem;
 }
 
 .story-stats {
@@ -1098,37 +1149,38 @@ button:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
   padding: 0.5rem 1.35rem;
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 20rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 1.75rem;
 }
 .story-stats__item {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .story-stats__icon {
   display: inline-flex;
 }
 .story-stats__icon--warm {
-  color: #9a410e;
+  color: var(--color-brown);
 }
 .story-stats__icon--blue {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .story-stats__icon--cyan {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 
+/* Línea de tiempo biográfica */
 .timeline {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1147,7 +1199,7 @@ button:focus-visible {
   bottom: 2rem;
   left: 50%;
   width: 2px;
-  background: linear-gradient(180deg, transparent 0%, #e6e2f0 8%, #e6e2f0 92%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--color-border) 8%, var(--color-border) 92%, transparent 100%);
   transform: translateX(-50%);
 }
 @media (max-width: 960px) {
@@ -1166,7 +1218,7 @@ button:focus-visible {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 4rem;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity var(--transition), transform var(--transition);
 }
 @media (max-width: 960px) {
   .timeline__item {
@@ -1185,9 +1237,9 @@ button:focus-visible {
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 4px solid #eb6b2f;
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-white);
+  border: 4px solid var(--color-primary);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), var(--shadow-sm);
   z-index: 2;
 }
 @media (max-width: 960px) {
@@ -1196,29 +1248,29 @@ button:focus-visible {
   }
 }
 .timeline__node--orange {
-  border-color: #eb6b2f;
+  border-color: var(--color-primary);
 }
 .timeline__node--blue {
-  border-color: #1264b8;
+  border-color: var(--color-blue);
 }
 .timeline__node--brown {
-  border-color: #9a410e;
+  border-color: var(--color-brown);
 }
 .timeline__node--teal {
-  border-color: #1264b8;
+  border-color: var(--color-blue);
 }
 .timeline__media {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   padding: 0.65rem;
   position: relative;
 }
 .timeline__media:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  box-shadow: var(--shadow-md);
 }
 .timeline__img-wrap {
   position: relative;
@@ -1242,13 +1294,13 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 20rem;
-  font-size: 0.7rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 700;
   background-color: rgba(255, 255, 255, 0.94);
-  color: #151521;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
 }
 .timeline__badge--bottom-left {
   bottom: 0.85rem;
@@ -1261,8 +1313,8 @@ button:focus-visible {
 .timeline__badge--bottom-right {
   bottom: 0.85rem;
   right: 0.85rem;
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 .timeline__content {
   display: flex;
@@ -1270,18 +1322,17 @@ button:focus-visible {
   align-items: flex-start;
 }
 .timeline__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 1.75rem);
   font-weight: 800;
-  color: #151521;
-  margin-top: 0.6rem;
-  margin-bottom: 1rem;
+  color: var(--color-text);
+  margin: 0.6rem 0 1rem;
   line-height: 1.25;
 }
 .timeline__quote-box {
   position: relative;
-  background-color: #f3f1f8;
-  border-radius: 0.875rem;
+  background-color: var(--color-bg-soft);
+  border-radius: var(--radius-md);
   padding: 1.35rem 1.5rem;
   margin-bottom: 1rem;
   width: 100%;
@@ -1296,9 +1347,9 @@ button:focus-visible {
   line-height: 1;
 }
 .timeline__quote {
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   font-style: italic;
-  color: #5a5968;
+  color: var(--color-text-muted);
   line-height: 1.65;
 }
 .timeline__meta {
@@ -1313,9 +1364,9 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .timeline__dot {
   width: 0.45rem;
@@ -1323,47 +1374,48 @@ button:focus-visible {
   border-radius: 50%;
 }
 .timeline__dot--orange {
-  background-color: #eb6b2f;
+  background-color: var(--color-primary);
 }
 .timeline__dot--blue {
-  background-color: #1264b8;
+  background-color: var(--color-blue);
 }
 .timeline__dot--brown {
-  background-color: #9a410e;
+  background-color: var(--color-brown);
 }
 .timeline__dot--teal {
-  background-color: #1264b8;
+  background-color: var(--color-blue);
 }
 .timeline__paw-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 20rem;
-  font-size: 0.7rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  transition: transform 0.25s ease;
+  transition: transform var(--transition);
 }
 .timeline__paw-btn:hover {
   transform: scale(1.06);
 }
 .timeline__paw-btn--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .timeline__paw-btn--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .timeline__paw-btn--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 
+/* Banner final de historias */
 .story-cta {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1378,49 +1430,47 @@ button:focus-visible {
   position: relative;
   overflow: hidden;
   max-width: 56rem;
-  margin-inline: auto;
-  border-radius: 1.5rem;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
   padding: 3.25rem 2rem;
   text-align: center;
   background: linear-gradient(135deg, #f2f1f7 0%, #f8f2ef 100%);
-  border: 1px solid #e6e2f0;
+  border: 1px solid var(--color-border);
 }
 .story-cta__icon {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
-  margin-bottom: 1.15rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  margin: 0 auto 1.15rem;
+  box-shadow: var(--shadow-sm);
 }
 .story-cta__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.65rem;
 }
 .story-cta__text {
   font-size: 0.875rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   max-width: 34rem;
-  margin-inline: auto;
-  margin-bottom: 1.25rem;
+  margin: 0 auto 1.25rem;
 }
 .story-cta__pill {
   display: inline-block;
   padding: 0.35rem 1rem;
-  background-color: #ffffff;
-  color: #9a410e;
-  border-radius: 20rem;
-  font-size: 0.72rem;
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 1.5rem;
 }
 .story-cta__actions {
@@ -1431,10 +1481,14 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
+/* --------------------------------------------------------------------------
+   GALERÍA
+   -------------------------------------------------------------------------- */
+/* Cabecera y contador de la galería */
 .gallery-hero {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1443,8 +1497,7 @@ button:focus-visible {
   }
 }
 .gallery-hero {
-  padding-top: 3rem;
-  padding-bottom: 2rem;
+  padding-block: 3rem 2rem;
 }
 .gallery-hero__header {
   display: flex;
@@ -1463,26 +1516,25 @@ button:focus-visible {
   max-width: 36rem;
 }
 .gallery-hero__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.8vw, 2.85rem);
   font-weight: 900;
-  color: #151521;
+  color: var(--color-text);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  margin-top: 0.75rem;
-  margin-bottom: 0.75rem;
+  margin: 0.75rem 0;
 }
 .gallery-hero__subtitle {
   font-size: 0.9375rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 .gallery-hero__counter {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 20rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   display: inline-flex;
   align-items: center;
   gap: 1.1rem;
@@ -1491,40 +1543,41 @@ button:focus-visible {
 }
 .gallery-hero__counter-label {
   display: block;
-  font-size: 0.625rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .gallery-hero__counter-value {
   display: block;
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 900;
-  color: #9a410e;
+  color: var(--color-brown);
   line-height: 1.2;
 }
 .gallery-hero__counter-sub {
   display: block;
-  font-size: 0.68rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 .gallery-hero__counter-icon {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Contenedor y rejilla de fotografías */
 .gallery-section {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1552,19 +1605,20 @@ button:focus-visible {
   }
 }
 
+/* Tarjeta fotográfica y modificadores de encuadre */
 .gallery-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   padding: 0.85rem;
   display: flex;
   flex-direction: column;
 }
 .gallery-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  box-shadow: var(--shadow-md);
 }
 .gallery-card__media {
   position: relative;
@@ -1584,6 +1638,38 @@ button:focus-visible {
 .gallery-card:hover .gallery-card__img {
   transform: scale(1.04);
 }
+.gallery-card__img--pos-10 {
+  -o-object-position: center 10%;
+     object-position: center 10%;
+}
+.gallery-card__img--pos-15 {
+  -o-object-position: center 15%;
+     object-position: center 15%;
+}
+.gallery-card__img--pos-20 {
+  -o-object-position: center 20%;
+     object-position: center 20%;
+}
+.gallery-card__img--pos-25 {
+  -o-object-position: center 25%;
+     object-position: center 25%;
+}
+.gallery-card__img--pos-35 {
+  -o-object-position: center 35%;
+     object-position: center 35%;
+}
+.gallery-card__img--pos-40 {
+  -o-object-position: center 40%;
+     object-position: center 40%;
+}
+.gallery-card__img--pos-45 {
+  -o-object-position: center 45%;
+     object-position: center 45%;
+}
+.gallery-card__img--pos-right {
+  -o-object-position: 60% center;
+     object-position: 60% center;
+}
 .gallery-card__badge {
   position: absolute;
   top: 0.75rem;
@@ -1592,13 +1678,13 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.8rem;
   background-color: rgba(255, 255, 255, 0.94);
-  color: #151521;
-  border-radius: 20rem;
-  font-size: 0.68rem;
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 .gallery-card__body {
   padding: 0.25rem 0.5rem 0.5rem;
@@ -1607,17 +1693,20 @@ button:focus-visible {
   flex: 1;
 }
 .gallery-card__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   line-height: 1.3;
   margin-bottom: 0.5rem;
 }
 .gallery-card__text {
-  font-size: 0.8rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
+}
+.gallery-card {
+  /* Ocupar 2 columnas en la tarjeta destacada */
 }
 .gallery-card--featured {
   grid-column: span 2;
@@ -1660,38 +1749,42 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   padding-top: 1rem;
-  border-top: 1px solid #e6e2f0;
+  border-top: 1px solid var(--color-border);
   margin-top: auto;
 }
 .gallery-card__verified {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #5a5968;
+  color: var(--color-text-muted);
+}
+.gallery-card__verified-icon {
+  color: var(--color-brown);
 }
 .gallery-card__like-btn {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform var(--transition), background-color var(--transition);
 }
 .gallery-card__like-btn:hover, .gallery-card__like-btn.is-liked {
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   transform: scale(1.1);
 }
 
+/* Banner homenaje interactivo de galería */
 .tribute-banner {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1703,10 +1796,10 @@ button:focus-visible {
   padding-top: 0.5rem;
 }
 .tribute-banner__box {
-  border-radius: 1.5rem;
+  border-radius: var(--radius-lg);
   padding: 2.5rem 3rem;
   background: linear-gradient(90deg, #fceee5 0%, #f5f2f9 55%, #eef3fc 100%);
-  border: 1px solid #e6e2f0;
+  border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1724,23 +1817,23 @@ button:focus-visible {
 }
 .tribute-banner__kicker {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #9a410e;
+  color: var(--color-brown);
   margin-bottom: 0.4rem;
 }
 .tribute-banner__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.65rem);
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.45rem;
 }
 .tribute-banner__text {
-  font-size: 0.84rem;
-  color: #5a5968;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 .tribute-banner__actions {
@@ -1751,10 +1844,11 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
+/* Lightbox modal para ampliar fotos de la galería */
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 220;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1762,7 +1856,7 @@ button:focus-visible {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity var(--transition), visibility var(--transition);
 }
 @media (max-width: 640px) {
   .lightbox {
@@ -1786,12 +1880,12 @@ button:focus-visible {
   width: 100%;
   max-width: 48rem;
   max-height: 90dvh;
-  background-color: #ffffff;
-  border-radius: 1.5rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
   padding: 1rem;
-  box-shadow: 0 16px 36px -8px rgba(21, 21, 33, 0.1);
+  box-shadow: var(--shadow-md);
   transform: scale(0.96);
-  transition: transform 0.25s ease;
+  transition: transform var(--transition);
 }
 @media (max-width: 640px) {
   .lightbox__dialog {
@@ -1801,6 +1895,24 @@ button:focus-visible {
 .lightbox--open .lightbox__dialog {
   transform: scale(1);
 }
+.lightbox__dialog--form {
+  max-width: 34rem;
+  padding: 2rem;
+  overflow-y: auto;
+}
+@media (max-width: 640px) {
+  .lightbox__dialog--form {
+    padding: 1.5rem;
+  }
+}
+.lightbox__dialog--form .lightbox__close {
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+}
+.lightbox__dialog--form .lightbox__close:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
 .lightbox__figure {
   display: flex;
   flex-direction: column;
@@ -1809,7 +1921,7 @@ button:focus-visible {
   position: relative;
   border-radius: 1.1rem;
   overflow: hidden;
-  background-color: #f3f1f8;
+  background-color: var(--color-bg-soft);
 }
 .lightbox__img {
   width: 100%;
@@ -1827,18 +1939,18 @@ button:focus-visible {
   text-align: center;
 }
 .lightbox__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.35rem;
 }
 .lightbox__text {
-  font-size: 0.85rem;
-  color: #5a5968;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   max-width: 38rem;
-  margin-inline: auto;
+  margin: 0 auto;
 }
 .lightbox__close {
   position: absolute;
@@ -1849,18 +1961,18 @@ button:focus-visible {
   height: 2.5rem;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.94);
-  color: #151521;
+  color: var(--color-text);
   font-size: 1rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
 }
 .lightbox__close:hover {
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   transform: scale(1.08);
 }
 @media (max-width: 640px) {
@@ -1880,19 +1992,19 @@ button:focus-visible {
   height: 2.75rem;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.94);
-  color: #9a410e;
+  color: var(--color-brown);
   font-size: 1.65rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
 }
 .lightbox__nav:hover {
-  background-color: #eb6b2f;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   transform: translateY(-50%) scale(1.08);
 }
 .lightbox__nav--prev {
@@ -1909,10 +2021,14 @@ button:focus-visible {
   }
 }
 
+/* --------------------------------------------------------------------------
+   EN MEMORIA
+   -------------------------------------------------------------------------- */
+/* Cabecera de la página conmemorativa */
 .memorial-hero {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1921,41 +2037,41 @@ button:focus-visible {
   }
 }
 .memorial-hero {
-  padding-top: 3.5rem;
-  padding-bottom: 2.25rem;
+  padding-block: 3.5rem 2.25rem;
   text-align: center;
 }
 .memorial-hero__kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #9a410e;
+  color: var(--color-brown);
   margin-bottom: 0.75rem;
 }
 .memorial-hero__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.9rem);
   font-weight: 900;
-  color: #151521;
+  color: var(--color-text);
   letter-spacing: -0.02em;
   margin-bottom: 0.85rem;
 }
 .memorial-hero__subtitle {
   font-size: 0.9375rem;
-  color: #5a5968;
+  color: var(--color-text-muted);
   max-width: 39rem;
-  margin-inline: auto;
+  margin: 0 auto;
   line-height: 1.65;
 }
 
+/* Tarjeta retrato conmemorativo */
 .memorial-feature {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -1968,18 +2084,18 @@ button:focus-visible {
 }
 
 .memorial-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   max-width: 54rem;
-  margin-inline: auto;
+  margin: 0 auto;
   padding: 1.25rem 1.25rem 2.25rem;
 }
 .memorial-card__media {
   position: relative;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 16/9;
   margin-bottom: 1.75rem;
@@ -2005,39 +2121,38 @@ button:focus-visible {
   align-items: center;
   gap: 0.45rem;
   padding: 0.4rem 0.95rem;
-  border-radius: 20rem;
-  font-size: 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 .memorial-card__badge--light {
   background-color: rgba(255, 255, 255, 0.94);
-  color: #151521;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
 }
 .memorial-card__badge--orange {
-  background-color: #eb6b2f;
-  color: #ffffff;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
 }
 .memorial-card__body {
   text-align: center;
   max-width: 38rem;
-  margin-inline: auto;
-  padding-inline: 1rem;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 .memorial-card__quote-icon {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
   font-family: Georgia, serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -2046,20 +2161,21 @@ button:focus-visible {
   font-size: clamp(0.95rem, 1.6vw, 1.1rem);
   font-style: italic;
   font-weight: 600;
-  color: #151521;
+  color: var(--color-text);
   line-height: 1.65;
   margin-bottom: 0.85rem;
 }
 .memorial-card__author {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 
+/* Estadísticas de huella vital */
 .memorial-stats {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -2072,7 +2188,7 @@ button:focus-visible {
 }
 .memorial-stats__grid {
   max-width: 54rem;
-  margin-inline: auto;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
@@ -2084,11 +2200,11 @@ button:focus-visible {
 }
 
 .stat-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
   padding: 1.5rem 1.65rem;
   position: relative;
   overflow: hidden;
@@ -2100,11 +2216,11 @@ button:focus-visible {
   margin-bottom: 0.65rem;
 }
 .stat-card__label {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .stat-card__icon {
   width: 2rem;
@@ -2115,43 +2231,44 @@ button:focus-visible {
   justify-content: center;
 }
 .stat-card__icon--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .stat-card__icon--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .stat-card__icon--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .stat-card__value {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 900;
   line-height: 1.15;
   margin-bottom: 0.45rem;
 }
 .stat-card__value--brown {
-  color: #9a410e;
+  color: var(--color-brown);
 }
 .stat-card__value--blue {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .stat-card__value--dark {
-  color: #151521;
+  color: var(--color-text);
 }
 .stat-card__text {
-  font-size: 0.76rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.5;
 }
 
+/* Sección de dedicatorias familiares */
 .dedications {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -2164,7 +2281,7 @@ button:focus-visible {
 }
 .dedications__inner {
   max-width: 54rem;
-  margin-inline: auto;
+  margin: 0 auto;
 }
 .dedications__header {
   display: flex;
@@ -2182,23 +2299,23 @@ button:focus-visible {
 }
 .dedications__kicker {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #9a410e;
+  color: var(--color-brown);
   margin-bottom: 0.3rem;
 }
 .dedications__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
 }
 .dedications__subtitle {
-  font-size: 0.78rem;
-  color: #5a5968;
-  max-width: 20rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  max-width: 22rem;
   line-height: 1.5;
 }
 .dedications__grid {
@@ -2211,21 +2328,100 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+.dedications__actions {
+  margin: 2.25rem 0 0;
+  text-align: center;
+}
+
+/* Modal y formulario de nueva dedicatoria */
+.dedication-modal__header {
+  margin: 0 0 1.35rem;
+}
+.dedication-modal__kicker {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  margin: 0 0 0.35rem;
+}
+.dedication-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  padding: 0 2.5rem 0 0;
+  margin: 0 0 0.35rem;
+}
+.dedication-modal__subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.dedication-form__group {
+  margin: 0 0 1.1rem;
+}
+.dedication-form__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 0.45rem;
+}
+.dedication-form__input, .dedication-form__textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+.dedication-form__input:focus, .dedication-form__textarea:focus {
+  outline: none;
+  background-color: var(--color-white);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(235, 107, 47, 0.18);
+}
+.dedication-form__textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+  line-height: 1.5;
+}
+.dedication-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .dedication-form__actions {
+    justify-content: stretch;
+  }
+  .dedication-form__actions .btn {
+    flex: 1;
+  }
+}
 
 .dedication-card {
-  background-color: #f3f1f8;
-  border: 1px solid #e6e2f0;
-  border-radius: 1.5rem;
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: 1.65rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 .dedication-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
-  background-color: #ffffff;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-white);
 }
 .dedication-card__icon {
   width: 2.35rem;
@@ -2237,44 +2433,44 @@ button:focus-visible {
   margin-bottom: 1.1rem;
 }
 .dedication-card__icon--warm {
-  background-color: #fbece2;
-  color: #9a410e;
+  background-color: var(--color-warm-soft);
+  color: var(--color-brown);
 }
 .dedication-card__icon--blue {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .dedication-card__icon--cyan {
-  background-color: #e8f1ff;
-  color: #1264b8;
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue);
 }
 .dedication-card__kicker {
   display: block;
-  font-size: 0.625rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-bottom: 0.3rem;
 }
 .dedication-card__kicker--warm {
-  color: #9a410e;
+  color: var(--color-brown);
 }
 .dedication-card__kicker--blue {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .dedication-card__kicker--cyan {
-  color: #1264b8;
+  color: var(--color-blue);
 }
 .dedication-card__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 800;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.65rem;
 }
 .dedication-card__quote {
-  font-size: 0.78rem;
-  color: #5a5968;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.65;
   margin-bottom: 1.5rem;
 }
@@ -2284,23 +2480,24 @@ button:focus-visible {
   justify-content: space-between;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(21, 21, 33, 0.06);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .dedication-card__fav-btn {
-  color: #5a5968;
-  transition: transform 0.25s ease, color 0.25s ease;
+  color: var(--color-text-muted);
+  transition: transform var(--transition), color var(--transition);
 }
 .dedication-card__fav-btn:hover, .dedication-card__fav-btn.is-active {
-  color: #eb6b2f;
+  color: var(--color-primary);
   transform: scale(1.18);
 }
 
+/* Banner del puente del arcoíris */
 .rainbow-bridge {
   width: 100%;
   max-width: 1160px;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
@@ -2310,49 +2507,47 @@ button:focus-visible {
 }
 .rainbow-bridge__box {
   max-width: 54rem;
-  margin-inline: auto;
-  border-radius: 1.5rem;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
   padding: 3.25rem 2rem;
   text-align: center;
   background: linear-gradient(180deg, #f2f0f7 0%, #eceaf4 100%);
-  border: 1px solid #e6e2f0;
+  border: 1px solid var(--color-border);
 }
 .rainbow-bridge__icon {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background-color: #ffffff;
-  color: #9a410e;
+  background-color: var(--color-white);
+  color: var(--color-brown);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
-  margin-bottom: 1rem;
-  box-shadow: 0 6px 18px -4px rgba(21, 21, 33, 0.06);
+  margin: 0 auto 1rem;
+  box-shadow: var(--shadow-sm);
 }
 .rainbow-bridge__kicker {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #5a5968;
+  color: var(--color-text-muted);
   margin-bottom: 0.5rem;
 }
 .rainbow-bridge__title {
-  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 900;
-  color: #151521;
+  color: var(--color-text);
   margin-bottom: 0.65rem;
 }
 .rainbow-bridge__text {
-  font-size: 0.875rem;
-  color: #5a5968;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
   max-width: 32rem;
-  margin-inline: auto;
+  margin: 0 auto 1.5rem;
   line-height: 1.65;
-  margin-bottom: 1.5rem;
 }
 .rainbow-bridge__counter {
   display: flex;
@@ -2360,11 +2555,11 @@ button:focus-visible {
   justify-content: center;
   gap: 0.35rem;
   margin-top: 0.85rem;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #5a5968;
+  color: var(--color-text-muted);
 }
 .rainbow-bridge__counter-icon {
-  color: #9a410e;
+  color: var(--color-brown);
   display: inline-flex;
 }/*# sourceMappingURL=styles.css.map */
